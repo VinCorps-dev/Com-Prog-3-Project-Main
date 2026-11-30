@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c8hc0bm1dqdh5"]
 
 [ext_resource type="Texture2D" uid="uid://dgve7r4ubosit" path="res://Sprites/Idle (Char)/idle1.png" id="1_v0iea"]
-[ext_resource type="Script" uid="uid://rupbhwd1kpwb" path="res://Scenes/Level 1/Player.cs" id="1_xuaoq"]
-[ext_resource type="Script" uid="uid://dyn3056e3qb33" path="res://Scenes/Level 1/PlayerCamera.cs" id="2_21lmh"]
+[ext_resource type="Script" uid="uid://rupbhwd1kpwb" path="res://Scenes/Level 2/Player.cs" id="1_xuaoq"]
+[ext_resource type="Script" uid="uid://dyn3056e3qb33" path="res://Scenes/Level 2/PlayerCamera.cs" id="2_21lmh"]
 [ext_resource type="Texture2D" uid="uid://bs1txmrmud2g2" path="res://Sprites/dash/dash1.png" id="2_xuaoq"]
 [ext_resource type="Texture2D" uid="uid://jq7o43elad0" path="res://Sprites/Idle (Char)/idle2.png" id="3_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://box2iovkmmij8" path="res://Sprites/dash/dash5.png" id="3_wohnl"]
@@ -31,7 +31,9 @@
 [ext_resource type="Texture2D" uid="uid://bs6n7m0hbhdn7" path="res://Sprites/run/finalrun3.png" id="23_sbwqj"]
 [ext_resource type="Texture2D" uid="uid://dyk6jx2xf0x3t" path="res://Sprites/run/finalrun5.png" id="24_xwi16"]
 [ext_resource type="Texture2D" uid="uid://ba1464ursdm6r" path="res://Sprites/run/finalrun4.png" id="25_sweqm"]
-[ext_resource type="Script" uid="uid://dtr2eufmpdve2" path="res://Scenes/Level 1/AnimatedSprite2d.cs" id="31_wohnl"]
+[ext_resource type="Script" uid="uid://dtr2eufmpdve2" path="res://Scenes/Level 2/AnimatedSprite2d.cs" id="31_wohnl"]
+[ext_resource type="Script" uid="uid://csj5umue34o8m" path="res://Scripts/HeartsUi.cs" id="33_yofyo"]
+[ext_resource type="Texture2D" uid="uid://d1i7m25jwbvu7" path="res://Assets/Hearts/Hearto.png" id="34_dfrmo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gysh"]
 size = Vector2(29.5, 45.5)
@@ -155,6 +157,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=144759165]
+texture_filter = 1
 script = ExtResource("1_xuaoq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=776602168]
@@ -166,7 +169,7 @@ position = Vector2(1, 1)
 offset = Vector2(0.5, 0)
 limit_left = 0
 limit_top = 0
-limit_right = 5000
+limit_right = 8500
 limit_bottom = 540
 editor_draw_limits = true
 script = ExtResource("2_21lmh")
@@ -179,3 +182,56 @@ sprite_frames = SubResource("SpriteFrames_u1w18")
 animation = &"run"
 script = ExtResource("31_wohnl")
 metadata/_edit_lock_ = true
+
+[node name="Hearts Ui" type="CanvasLayer" parent="." unique_id=934377119]
+layer = 6
+script = ExtResource("33_yofyo")
+
+[node name="Hearts Container" type="HBoxContainer" parent="Hearts Ui" unique_id=682986306]
+visibility_layer = 9
+z_index = 6
+texture_filter = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[node name="TextureRect2" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=1930851223]
+texture_filter = 1
+custom_minimum_size = Vector2(59, 59)
+layout_mode = 2
+texture = ExtResource("34_dfrmo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=1835298181]
+texture_filter = 1
+custom_minimum_size = Vector2(59, 59)
+layout_mode = 2
+texture = ExtResource("34_dfrmo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=1171227669]
+texture_filter = 1
+custom_minimum_size = Vector2(59, 59)
+layout_mode = 2
+texture = ExtResource("34_dfrmo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=30037953]
+texture_filter = 1
+custom_minimum_size = Vector2(59, 59)
+layout_mode = 2
+texture = ExtResource("34_dfrmo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect6" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=601692698]
+texture_filter = 1
+custom_minimum_size = Vector2(59, 59)
+layout_mode = 2
+texture = ExtResource("34_dfrmo")
+expand_mode = 1
+stretch_mode = 5

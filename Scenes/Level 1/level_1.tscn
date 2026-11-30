@@ -1,16 +1,15 @@
-[gd_scene format=4 uid="uid://dcr5ghohc2vwv"]
+[gd_scene format=4 uid="uid://d0bo18c4wdoyl"]
 
-[ext_resource type="PackedScene" uid="uid://c8hc0bm1dqdh5" path="res://Scenes/Level 1/player.tscn" id="1_iwbi1"]
+[ext_resource type="PackedScene" uid="uid://2x36j0csemj3" path="res://Scenes/Level 2/Background/parallax_for_level_1.tscn" id="1_l8eoh"]
+[ext_resource type="PackedScene" uid="uid://cmad2aeqhkxml" path="res://Scenes/Level 2/spikebig.tscn" id="2_iwbi1"]
 [ext_resource type="Texture2D" uid="uid://dlyh0xragiwuq" path="res://Assets/TileMap/tile sheet.png" id="2_vvpoo"]
-[ext_resource type="Texture2D" uid="uid://dybsuqorx7tpn" path="res://Assets/Tileset.png" id="3_gk6vi"]
-[ext_resource type="PackedScene" uid="uid://nlkom12uibaf" path="res://Scenes/Level 1/Sawblade.tscn" id="4_cfp1e"]
-[ext_resource type="PackedScene" uid="uid://2x36j0csemj3" path="res://Scenes/Level 1/Background/parallax_for_level_1.tscn" id="5_6g6qt"]
-[ext_resource type="PackedScene" uid="uid://cmad2aeqhkxml" path="res://Scenes/Level 1/spikebig.tscn" id="6_vvpoo"]
-[ext_resource type="PackedScene" uid="uid://b7u8pmlr5kr8a" path="res://Scenes/Level 1/checkpoint.tscn" id="7_gk6vi"]
-[ext_resource type="PackedScene" uid="uid://4i786ywfeynm" path="res://Scenes/Level 1/falling_platform.tscn" id="8_cfp1e"]
-[ext_resource type="PackedScene" uid="uid://c0pi3b1ng3dgx" path="res://Scenes/Level 1/Hazards/hazard_nodes.tscn" id="9_6g6qt"]
+[ext_resource type="PackedScene" uid="uid://c11l2djogkgkx" path="res://Scripts/player.tscn" id="3_wct5o"]
+[ext_resource type="PackedScene" uid="uid://dkeprulycq76g" path="res://Scenes/Level 2/2_spikes.tscn" id="5_vvpoo"]
+[ext_resource type="PackedScene" uid="uid://4i786ywfeynm" path="res://Scenes/Level 2/falling_platform.tscn" id="6_vvpoo"]
+[ext_resource type="PackedScene" uid="uid://nlkom12uibaf" path="res://Scenes/Level 2/Sawblade.tscn" id="7_gk6vi"]
+[ext_resource type="PackedScene" uid="uid://b7u8pmlr5kr8a" path="res://Scenes/Level 2/checkpoint.tscn" id="8_cfp1e"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrinw"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wct5o"]
 texture = ExtResource("2_vvpoo")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -50,288 +49,233 @@ texture_region_size = Vector2i(64, 64)
 5:2/0 = 0
 5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
-[sub_resource type="TileSet" id="TileSet_yep5f"]
+[sub_resource type="TileSet" id="TileSet_w4ye8"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
-sources/3 = SubResource("TileSetAtlasSource_wrinw")
+sources/3 = SubResource("TileSetAtlasSource_wct5o")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ffim"]
-texture = ExtResource("3_gk6vi")
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:0/0 = 0
-6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:0/0 = 0
-7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-8:0/0 = 0
-8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:1/0 = 0
-1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:1/0 = 0
-2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:1/0 = 0
-3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:1/0 = 0
-4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-5:1/0 = 0
-5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-8:1/0 = 0
-8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-9:1/0 = 0
-9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-10:1/0 = 0
-10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:2/0 = 0
-1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:2/0 = 0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:2/0 = 0
-3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:2/0 = 0
-4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:2/0 = 0
-6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:2/0 = 0
-7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-8:2/0 = 0
-8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-9:2/0 = 0
-9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-10:2/0 = 0
-10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:3/0 = 0
-1:3/0 = 0
-1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:3/0 = 0
-2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:3/0 = 0
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:3/0 = 0
-4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:3/0 = 0
-6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:4/0 = 0
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:4/0 = 0
-2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:4/0 = 0
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:4/0 = 0
-6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:5/0 = 0
-1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:5/0 = 0
-2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:5/0 = 0
-3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:5/0 = 0
-6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:5/0 = 0
-7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:6/0 = 0
-1:6/0 = 0
-1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:6/0 = 0
-2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:6/0 = 0
-3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:6/0 = 0
-4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:6/0 = 0
-6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:6/0 = 0
-7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:7/0 = 0
-1:7/0 = 0
-1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:7/0 = 0
-2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:7/0 = 0
-3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:7/0 = 0
-4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:7/0 = 0
-6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-7:7/0 = 0
-7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-8:7/0 = 0
-8:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:8/0 = 0
-1:8/0 = 0
-1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:8/0 = 0
-2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:8/0 = 0
-3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:8/0 = 0
-4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:9/0 = 0
-1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:9/0 = 0
-2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:9/0 = 0
-3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="Level 1" type="Node2D" unique_id=233345169]
 
-[sub_resource type="TileSet" id="TileSet_nq8uq"]
-physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_8ffim")
-
-[node name="Level 1" type="Node2D" unique_id=1531510012]
-
-[node name="player" parent="." unique_id=144759165 instance=ExtResource("1_iwbi1")]
-z_index = 2
-position = Vector2(88.76218, 458.38327)
-
-[node name="Main Tiles" type="TileMapLayer" parent="." unique_id=907732324]
-z_index = 2
-texture_filter = 1
-tile_map_data = PackedByteArray("AAAAAAgAAwAAAAAAAAABAAgAAwABAAAAAAACAAgAAwACAAAAAAAFAAUAAwABAAAAAAAKAAQAAwABAAAAAAASAAAAAwADAAAAADARAAAAAwAEAAAAADAQAAAAAwAFAAAAADAVAAQAAwABAAAAAAAeAAIAAwAAAAAAAAAeAAMAAwAAAAEAAAAeAAQAAwAAAAIAAAAiAAMAAwAAAAAAAAAiAAQAAwAAAAEAAAAiAAUAAwAAAAIAAAAjAAMAAwACAAAAAAAjAAQAAwACAAEAAAAjAAUAAwACAAIAAAAoAAAAAwADAAIAADAoAAEAAwADAAEAADAoAAIAAwADAAAAADAnAAAAAwAEAAIAADAnAAEAAwAEAAEAADAnAAIAAwAEAAAAADAmAAAAAwAFAAIAADAmAAEAAwAFAAEAADAmAAIAAwAFAAAAADAtAAQAAwAAAAAAAAAuAAQAAwABAAAAAAAvAAQAAwACAAAAAAA2AAAAAwAAAAAAADA1AAAAAwABAAAAADA0AAAAAwACAAAAADA/AAQAAwACAAAAAAA+AAQAAwAAAAAAAAA=")
-tile_set = SubResource("TileSet_yep5f")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1500752295]
-z_index = 1
-tile_set = SubResource("TileSet_nq8uq")
-
-[node name="Hazard Nodes" parent="." unique_id=1869695662 instance=ExtResource("4_cfp1e")]
-position = Vector2(497, 155)
-
-[node name="Hazard Nodes2" parent="." unique_id=390290442 instance=ExtResource("4_cfp1e")]
-position = Vector2(497, 268)
-
-[node name="Spikebig" parent="." unique_id=2308690 instance=ExtResource("6_vvpoo")]
-position = Vector2(310, 341)
-rotation = -1.5637938
-
-[node name="Parallax for level 1" parent="." unique_id=1173430658 instance=ExtResource("5_6g6qt")]
+[node name="Parallax for level 1" parent="." unique_id=1173430658 instance=ExtResource("1_l8eoh")]
 metadata/_edit_lock_ = true
 
-[node name="Checkpoint" parent="." unique_id=720867995 instance=ExtResource("7_gk6vi")]
-position = Vector2(1129, 507)
+[node name="Main Tiles" type="TileMapLayer" parent="." unique_id=712957214]
+z_index = 2
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAgAAwAAAAAAAAABAAgAAwABAAAAAAACAAgAAwACAAAAAAAFAAUAAwACAAAAAAAEAAUAAwAAAAAAAAAJAAQAAwAAAAAAAAAKAAQAAwABAAAAAAALAAQAAwACAAAAAAAOAAEAAwAFAAAAADAOAAAAAwAFAAEAADAPAAEAAwAEAAAAADAPAAAAAwAEAAEAADAQAAEAAwADAAAAADAQAAAAAwADAAEAADAEAAYAAwAAAAEAAAAEAAcAAwAAAAEAAAAEAAgAAwAAAAEAAAAFAAYAAwACAAEAAAAFAAcAAwACAAEAAAAFAAgAAwACAAEAAAAKAAUAAwABAAEAAAAKAAYAAwABAAEAAAAKAAcAAwABAAEAAAAKAAgAAwABAAEAAAAJAAUAAwAAAAEAAAAJAAYAAwAAAAEAAAAJAAcAAwAAAAEAAAAJAAgAAwAAAAEAAAALAAUAAwACAAEAAAALAAYAAwACAAEAAAALAAcAAwACAAEAAAALAAgAAwACAAEAAAAUAAYAAwAAAAAAAAAUAAcAAwAAAAEAAAAVAAYAAwABAAAAAAAVAAcAAwABAAEAAAAWAAYAAwACAAAAAAAWAAcAAwACAAEAAAAUAAgAAwAAAAIAAAAVAAgAAwABAAIAAAAWAAgAAwACAAIAAAAbAAQAAwACAAAAAAAaAAQAAwAAAAAAAAAaAAUAAwAAAAEAAAAaAAYAAwAAAAEAAAAaAAcAAwAAAAEAAAAaAAgAAwAAAAEAAAAbAAUAAwACAAEAAAAbAAYAAwACAAEAAAAbAAcAAwACAAEAAAAbAAgAAwACAAEAAAAXAAEAAwAFAAAAADAXAAAAAwAFAAEAADAYAAEAAwAEAAAAADAYAAAAAwAEAAEAADAZAAEAAwADAAAAADAZAAAAAwADAAEAADAnAAQAAwAAAAAAAAAoAAQAAwABAAAAAAApAAQAAwACAAAAAAAnAAUAAwAAAAEAAAAoAAUAAwABAAEAAAApAAUAAwACAAEAAAAnAAYAAwAAAAEAAAAoAAYAAwABAAEAAAApAAYAAwACAAEAAAAnAAcAAwAAAAIAAAAoAAcAAwABAAIAAAApAAcAAwACAAIAAAAnAAgAAwAAAAIAAAAoAAgAAwABAAIAAAApAAgAAwACAAIAAAAyAAIAAwAAAAAAAAAyAAMAAwAAAAEAAAAyAAQAAwAAAAIAAAAzAAIAAwABAAAAAAAzAAMAAwABAAEAAAAzAAQAAwABAAIAAAA0AAIAAwACAAAAAAA0AAMAAwACAAEAAAA0AAQAAwACAAIAAAAzAAUAAwABAAEAAAAzAAYAAwABAAEAAAAzAAcAAwABAAIAAAA0AAUAAwACAAEAAAA0AAYAAwACAAEAAAA0AAcAAwACAAEAAAAyAAUAAwAAAAEAAAAyAAYAAwAAAAEAAAAyAAcAAwAAAAEAAAAyAAgAAwAAAAIAAAAzAAgAAwABAAIAAAA0AAgAAwACAAIAAABBAAQAAwAAAAAAAABCAAQAAwABAAAAAABDAAQAAwACAAAAAABBAAUAAwAAAAEAAABBAAYAAwAAAAEAAABCAAUAAwABAAEAAABCAAYAAwABAAEAAABDAAUAAwACAAEAAABDAAYAAwACAAEAAABBAAcAAwAAAAIAAABCAAcAAwABAAIAAABDAAcAAwACAAIAAABCAAgAAwABAAEAAABBAAgAAwAAAAEAAABDAAgAAwACAAEAAABJAAIAAwAAAAEAADBJAAEAAwACAAEAAABJAAAAAwACAAEAAABIAAIAAwACAAEAADBIAAEAAwAAAAEAAABIAAAAAwAAAAEAAABIAAMAAwACAAAAADBJAAMAAwAAAAAAADBTAAYAAwAAAAAAAABUAAYAAwABAAAAAABVAAYAAwACAAAAAABTAAcAAwAAAAEAAABTAAgAAwAAAAIAAABUAAcAAwABAAEAAABUAAgAAwABAAIAAABVAAcAAwACAAEAAABVAAgAAwACAAIAAABaAAYAAwAAAAEAAABaAAcAAwAAAAEAAABaAAgAAwAAAAIAAABbAAYAAwABAAEAAABbAAcAAwABAAEAAABbAAgAAwABAAIAAABcAAYAAwACAAEAAABcAAcAAwACAAEAAABcAAgAAwACAAIAAABaAAQAAwAAAAEAAABaAAUAAwAAAAEAAABbAAQAAwABAAEAAABbAAUAAwABAAEAAABcAAQAAwACAAEAAABcAAUAAwACAAEAAABaAAMAAwAAAAAAAABbAAMAAwABAAAAAABcAAMAAwACAAAAAACFAAMAAwACAAAAAABiAAEAAwAFAAAAADBiAAAAAwAFAAEAADBjAAEAAwAEAAAAADBjAAAAAwAEAAEAADBkAAEAAwADAAAAADBkAAAAAwADAAEAADBqAAUAAwAAAAAAAABrAAUAAwACAAAAAABtAAQAAwAAAAEAAABtAAUAAwAAAAEAAABtAAMAAwAAAAEAAABtAAYAAwAAAAEAAABuAAMAAwACAAEAAABuAAQAAwACAAEAAABuAAUAAwACAAEAAABuAAYAAwACAAEAAABwAAQAAwAAAAAAAABxAAQAAwABAAAAAAByAAQAAwACAAAAAABwAAUAAwAAAAEAAABwAAYAAwAAAAEAAABxAAUAAwABAAEAAABxAAYAAwABAAEAAAByAAUAAwACAAEAAAByAAYAAwACAAEAAABwAAcAAwAAAAEAAABxAAcAAwABAAEAAAByAAcAAwACAAEAAABwAAgAAwAAAAEAAABxAAgAAwABAAEAAAByAAgAAwACAAEAAABwAAkAAwAAAAIAAABxAAkAAwABAAIAAAByAAkAAwACAAIAAAB5AAMAAwAAAAAAAAB5AAQAAwAAAAEAAAB6AAMAAwABAAAAAAB6AAQAAwABAAEAAAB7AAMAAwACAAAAAAB7AAQAAwACAAEAAAB5AAUAAwAAAAEAAAB6AAUAAwABAAEAAAB7AAUAAwACAAEAAAB5AAYAAwAAAAEAAAB5AAcAAwAAAAEAAAB6AAYAAwABAAEAAAB6AAcAAwABAAEAAAB7AAYAAwACAAEAAAB7AAcAAwACAAEAAAB5AAgAAwAAAAEAAAB6AAgAAwABAAEAAAB7AAgAAwACAAEAAAB5AAkAAwAAAAIAAAB6AAkAAwABAAIAAAB7AAkAAwACAAIAAACDAAMAAwAAAAAAAACEAAMAAwABAAAAAACDAAQAAwAAAAEAAACDAAUAAwAAAAEAAACEAAQAAwABAAEAAACEAAUAAwABAAEAAACFAAQAAwACAAEAAACFAAUAAwACAAEAAACDAAYAAwAAAAEAAACEAAYAAwABAAEAAACFAAYAAwACAAEAAACDAAcAAwAAAAEAAACEAAcAAwABAAEAAACFAAcAAwACAAEAAACDAAgAAwAAAAEAAACEAAgAAwABAAEAAACFAAgAAwACAAEAAACDAAkAAwAAAAIAAACEAAkAAwABAAIAAACFAAkAAwACAAIAAAB+AAQAAwAAAAAAAAB/AAQAAwABAAAAAACAAAQAAwACAAAAAAB+AAUAAwAAAAEAAAB+AAYAAwAAAAEAAAB/AAUAAwABAAEAAAB/AAYAAwABAAEAAACAAAUAAwACAAEAAACAAAYAAwACAAEAAAB+AAcAAwAAAAEAAAB/AAcAAwABAAEAAACAAAcAAwACAAEAAAB+AAgAAwAAAAEAAAB/AAgAAwABAAEAAACAAAgAAwACAAEAAAB+AAkAAwAAAAIAAAB/AAkAAwABAAIAAACAAAkAAwACAAIAAACAAAAAAwADAAAAADB/AAAAAwAEAAAAADB+AAAAAwAFAAAAADA=")
+tile_set = SubResource("TileSet_w4ye8")
 
-[node name="Falling Platform" parent="." unique_id=151512446 instance=ExtResource("8_cfp1e")]
-position = Vector2(816, 284)
+[node name="Sawblade20" parent="." unique_id=1965843604 instance=ExtResource("7_gk6vi")]
+position = Vector2(7525, 65)
 
-[node name="Spikebig2" parent="." unique_id=230548772 instance=ExtResource("6_vvpoo")]
-position = Vector2(310, 368)
-rotation = -1.5724618
+[node name="Player" parent="." unique_id=144759165 instance=ExtResource("3_wct5o")]
+position = Vector2(5857.999, 119.87909)
+CamRight = 8500
 
-[node name="Falling Platform2" parent="." unique_id=1133082929 instance=ExtResource("8_cfp1e")]
-position = Vector2(941, 247)
+[node name="2spikes" parent="." unique_id=1700075039 instance=ExtResource("5_vvpoo")]
+position = Vector2(615, 253)
 
-[node name="Spikebig3" parent="." unique_id=566089845 instance=ExtResource("6_vvpoo")]
-position = Vector2(1044, 77.00001)
-rotation = -3.138779
+[node name="Spikebig" parent="." unique_id=2308690 instance=ExtResource("2_iwbi1")]
+position = Vector2(748, 244)
 
-[node name="Spikebig4" parent="." unique_id=1310763832 instance=ExtResource("6_vvpoo")]
-position = Vector2(1121.0001, 77)
-rotation = 3.1321974
+[node name="2spikes2" parent="." unique_id=1623627386 instance=ExtResource("5_vvpoo")]
+position = Vector2(935.00006, 129.00002)
+rotation = 3.1392388
 
-[node name="Sawblade" parent="." unique_id=292494488 instance=ExtResource("4_cfp1e")]
-position = Vector2(1147, 216)
+[node name="2spikes3" parent="." unique_id=359760348 instance=ExtResource("5_vvpoo")]
+position = Vector2(1011.00006, 129.00003)
+rotation = -3.1386733
 
-[node name="Sawblade2" parent="." unique_id=1965843604 instance=ExtResource("4_cfp1e")]
-position = Vector2(1205, 202)
+[node name="Spikebig2" parent="." unique_id=663007393 instance=ExtResource("2_iwbi1")]
+position = Vector2(1067, 139)
+rotation = -3.1469305
 
-[node name="Sawblade3" parent="." unique_id=24818193 instance=ExtResource("4_cfp1e")]
-position = Vector2(1086, 228)
+[node name="Falling Platform" parent="." unique_id=1133082929 instance=ExtResource("6_vvpoo")]
+position = Vector2(919, 279)
 
-[node name="Spikebig5" parent="." unique_id=1536570191 instance=ExtResource("6_vvpoo")]
-position = Vector2(1198, 75.99999)
-rotation = 3.1321974
+[node name="Falling Platform2" parent="." unique_id=1730949121 instance=ExtResource("6_vvpoo")]
+position = Vector2(1140, 279)
 
-[node name="Spikebig6" parent="." unique_id=587962008 instance=ExtResource("6_vvpoo")]
-position = Vector2(1159, 77)
-rotation = 3.1321974
+[node name="Sawblade" parent="." unique_id=338564713 instance=ExtResource("7_gk6vi")]
+position = Vector2(1308, 315)
 
-[node name="Spikebig7" parent="." unique_id=1201895980 instance=ExtResource("6_vvpoo")]
-position = Vector2(1082, 77)
-rotation = -3.138779
+[node name="Sawblade2" parent="." unique_id=1603447880 instance=ExtResource("7_gk6vi")]
+position = Vector2(1440, 257)
 
-[node name="Falling Platform3" parent="." unique_id=1213250206 instance=ExtResource("8_cfp1e")]
-position = Vector2(1610, 411)
+[node name="Sawblade3" parent="." unique_id=685758853 instance=ExtResource("7_gk6vi")]
+position = Vector2(1439, 196)
 
-[node name="Falling Platform4" parent="." unique_id=1016646456 instance=ExtResource("8_cfp1e")]
-position = Vector2(1780, 280)
+[node name="Sawblade4" parent="." unique_id=2090446206 instance=ExtResource("7_gk6vi")]
+position = Vector2(1440, 137)
 
-[node name="Spikebig8" parent="." unique_id=497466741 instance=ExtResource("6_vvpoo")]
-position = Vector2(1917.9999, 157.99998)
-rotation = -1.5768427
+[node name="2spikes4" parent="." unique_id=1969436412 instance=ExtResource("5_vvpoo")]
+position = Vector2(1671.9999, 304)
+rotation = -1.5741366
 
-[node name="Spikebig9" parent="." unique_id=453176229 instance=ExtResource("6_vvpoo")]
-position = Vector2(1918.0001, 194.00002)
-rotation = -1.559128
+[node name="2spikes5" parent="." unique_id=663723445 instance=ExtResource("5_vvpoo")]
+position = Vector2(1672.9999, 380)
+rotation = -1.5744437
 
-[node name="Spikebig" parent="Spikebig9" unique_id=1557275462 instance=ExtResource("6_vvpoo")]
-position = Vector2(-33.997673, 0.396649)
+[node name="Spikebig3" parent="." unique_id=1639636539 instance=ExtResource("2_iwbi1")]
+position = Vector2(1683, 246)
 
-[node name="Spikebig" parent="Spikebig9/Spikebig" unique_id=224038655 instance=ExtResource("6_vvpoo")]
-position = Vector2(-35.98588, 1.4199553)
+[node name="Falling Platform3" parent="." unique_id=988227516 instance=ExtResource("6_vvpoo")]
+position = Vector2(1940, 209)
 
-[node name="Spikebig" parent="Spikebig9/Spikebig/Spikebig" unique_id=749296745 instance=ExtResource("6_vvpoo")]
-position = Vector2(-36.997475, 0.43174934)
+[node name="Falling Platform4" parent="." unique_id=88868386 instance=ExtResource("6_vvpoo")]
+position = Vector2(2198, 144)
 
-[node name="Sawblade4" parent="." unique_id=1285305482 instance=ExtResource("4_cfp1e")]
-position = Vector2(1952, 30)
+[node name="Sawblade5" parent="." unique_id=658656191 instance=ExtResource("7_gk6vi")]
+position = Vector2(2070, 164)
 
-[node name="Spikebig10" parent="." unique_id=1852257300 instance=ExtResource("6_vvpoo")]
-position = Vector2(2195, 183)
+[node name="Spikebig4" parent="." unique_id=1448155314 instance=ExtResource("2_iwbi1")]
+position = Vector2(2668, 246)
 
-[node name="Spikebig11" parent="." unique_id=1466846137 instance=ExtResource("6_vvpoo")]
-position = Vector2(2284, 182)
+[node name="Spikebig5" parent="." unique_id=2077382815 instance=ExtResource("2_iwbi1")]
+position = Vector2(2515, 246)
 
-[node name="Falling Platform5" parent="." unique_id=1743663674 instance=ExtResource("8_cfp1e")]
-position = Vector2(2373, 408)
+[node name="Sawblade6" parent="." unique_id=226481012 instance=ExtResource("7_gk6vi")]
+position = Vector2(2666, 35)
 
-[node name="Falling Platform6" parent="." unique_id=1835799833 instance=ExtResource("8_cfp1e")]
-position = Vector2(2617, 406)
+[node name="Sawblade7" parent="." unique_id=1027290753 instance=ExtResource("7_gk6vi")]
+position = Vector2(2712, 69)
 
-[node name="Sawblade5" parent="." unique_id=1922372060 instance=ExtResource("4_cfp1e")]
-position = Vector2(2495, 315)
+[node name="Sawblade8" parent="." unique_id=1725942197 instance=ExtResource("7_gk6vi")]
+position = Vector2(2758, 102)
 
-[node name="Sawblade6" parent="." unique_id=709116930 instance=ExtResource("4_cfp1e")]
-position = Vector2(2775, 282)
+[node name="Sawblade9" parent="." unique_id=1301160657 instance=ExtResource("7_gk6vi")]
+position = Vector2(2804, 138)
 
-[node name="Falling Platform7" parent="." unique_id=1996894681 instance=ExtResource("8_cfp1e")]
-position = Vector2(3260, 172)
+[node name="Falling Platform5" parent="." unique_id=1665529724 instance=ExtResource("6_vvpoo")]
+position = Vector2(2812, 417)
 
-[node name="Spikebig12" parent="." unique_id=2092324133 instance=ExtResource("6_vvpoo")]
-position = Vector2(3347.9995, 74.00001)
-rotation = 3.137601
+[node name="Falling Platform6" parent="." unique_id=1664450146 instance=ExtResource("6_vvpoo")]
+position = Vector2(3054, 352)
 
-[node name="Spikebig" parent="Spikebig12" unique_id=1351486105 instance=ExtResource("6_vvpoo")]
-position = Vector2(-39.004097, 0.84432006)
+[node name="2spikes6" parent="." unique_id=1472356601 instance=ExtResource("5_vvpoo")]
+position = Vector2(3210, 175.99998)
+rotation = -1.5713476
 
-[node name="Spikebig" parent="Spikebig12/Spikebig" unique_id=561911421 instance=ExtResource("6_vvpoo")]
-position = Vector2(-38.999756, -0.15567869)
+[node name="2spikes7" parent="." unique_id=1509245108 instance=ExtResource("5_vvpoo")]
+position = Vector2(3210.0002, 252.99998)
+rotation = -1.5648868
 
-[node name="Spikebig" parent="Spikebig12/Spikebig/Spikebig" unique_id=32598978 instance=ExtResource("6_vvpoo")]
-position = Vector2(-37.999702, -0.15168655)
+[node name="Checkpoint" parent="." unique_id=390359410 instance=ExtResource("8_cfp1e")]
+z_index = -1
+position = Vector2(3296, 130)
 
-[node name="Spikebig" parent="Spikebig12/Spikebig/Spikebig/Spikebig" unique_id=1254856753 instance=ExtResource("6_vvpoo")]
-position = Vector2(-38.99975, -0.15568161)
+[node name="Falling Platform7" parent="." unique_id=2057492872 instance=ExtResource("6_vvpoo")]
+position = Vector2(3570, 268)
 
-[node name="Sawblade7" parent="." unique_id=1490519842 instance=ExtResource("4_cfp1e")]
-position = Vector2(3345, 342)
+[node name="Falling Platform8" parent="." unique_id=1486305892 instance=ExtResource("6_vvpoo")]
+position = Vector2(3903, 391)
 
-[node name="Sawblade" parent="Sawblade7" unique_id=884274069 instance=ExtResource("4_cfp1e")]
-position = Vector2(57, 0)
+[node name="Sawblade10" parent="." unique_id=289147752 instance=ExtResource("7_gk6vi")]
+position = Vector2(3737, 312)
 
-[node name="Sawblade" parent="Sawblade7/Sawblade" unique_id=447290943 instance=ExtResource("4_cfp1e")]
-position = Vector2(58, 0)
+[node name="Sawblade11" parent="." unique_id=57756700 instance=ExtResource("7_gk6vi")]
+position = Vector2(3736, 254)
 
-[node name="Hazard Nodes" parent="Sawblade7/Sawblade/Sawblade" unique_id=2049002404 instance=ExtResource("9_6g6qt")]
-position = Vector2(58, -1)
+[node name="Sawblade12" parent="." unique_id=1395357468 instance=ExtResource("7_gk6vi")]
+position = Vector2(3736, 196)
 
-[node name="Falling Platform8" parent="." unique_id=251931706 instance=ExtResource("8_cfp1e")]
-position = Vector2(3640, 223)
+[node name="Sawblade13" parent="." unique_id=1927799708 instance=ExtResource("7_gk6vi")]
+position = Vector2(4173, 222)
 
-[node name="Sawblade8" parent="." unique_id=2064593827 instance=ExtResource("4_cfp1e")]
-position = Vector2(3862, 202)
+[node name="2spikes8" parent="." unique_id=1341123955 instance=ExtResource("5_vvpoo")]
+position = Vector2(4616, 207)
+rotation = -1.5757496
+
+[node name="2spikes9" parent="." unique_id=563325438 instance=ExtResource("5_vvpoo")]
+position = Vector2(4616, 131)
+rotation = -1.5661705
+
+[node name="2spikes10" parent="." unique_id=304834716 instance=ExtResource("5_vvpoo")]
+position = Vector2(4646, 256)
+rotation = 3.143773
+
+[node name="Spikebig6" parent="." unique_id=848342372 instance=ExtResource("2_iwbi1")]
+position = Vector2(4704.0005, 265)
+rotation = -3.1433825
+
+[node name="Falling Platform9" parent="." unique_id=1896394120 instance=ExtResource("6_vvpoo")]
+position = Vector2(4467, 488)
+
+[node name="Falling Platform10" parent="." unique_id=325630419 instance=ExtResource("6_vvpoo")]
+position = Vector2(4860, 487)
+
+[node name="Sawblade14" parent="." unique_id=1598962278 instance=ExtResource("7_gk6vi")]
+position = Vector2(5087, 372)
+
+[node name="Sawblade15" parent="." unique_id=675919745 instance=ExtResource("7_gk6vi")]
+position = Vector2(5087, 195)
+
+[node name="Sawblade16" parent="." unique_id=1211997975 instance=ExtResource("7_gk6vi")]
+position = Vector2(5574, 335)
+
+[node name="Sawblade17" parent="." unique_id=296763992 instance=ExtResource("7_gk6vi")]
+position = Vector2(5635, 271)
+
+[node name="Sawblade18" parent="." unique_id=328754763 instance=ExtResource("7_gk6vi")]
+position = Vector2(5696, 209)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1911518725]
+offset_left = 8500.0
+offset_right = 8540.0
+offset_bottom = 40.0
+
+[node name="Falling Platform11" parent="." unique_id=505053181 instance=ExtResource("6_vvpoo")]
+position = Vector2(6229, 353)
+
+[node name="Falling Platform12" parent="." unique_id=1934920898 instance=ExtResource("6_vvpoo")]
+position = Vector2(6593, 200)
+
+[node name="2spikes11" parent="." unique_id=1479225404 instance=ExtResource("5_vvpoo")]
+position = Vector2(6312, 128.99998)
+rotation = 3.1391363
+
+[node name="2spikes12" parent="." unique_id=659220564 instance=ExtResource("5_vvpoo")]
+position = Vector2(6389, 129.00002)
+rotation = 3.1366916
+
+[node name="Spikebig7" parent="." unique_id=1031775158 instance=ExtResource("2_iwbi1")]
+position = Vector2(6445.9995, 137)
+rotation = 3.140435
+
+[node name="2spikes13" parent="." unique_id=2113642849 instance=ExtResource("5_vvpoo")]
+position = Vector2(6984.001, 232)
+rotation = -1.5796684
+
+[node name="2spikes14" parent="." unique_id=731610412 instance=ExtResource("5_vvpoo")]
+position = Vector2(6984, 310)
+rotation = -1.5928594
+
+[node name="2spikes15" parent="." unique_id=1061955749 instance=ExtResource("5_vvpoo")]
+position = Vector2(7023, 193)
+
+[node name="Spikebig8" parent="." unique_id=897230913 instance=ExtResource("2_iwbi1")]
+position = Vector2(7079, 182)
+
+[node name="Sawblade19" parent="." unique_id=1043776350 instance=ExtResource("7_gk6vi")]
+position = Vector2(7530, 249)
+
+[node name="2spikes16" parent="." unique_id=868703481 instance=ExtResource("5_vvpoo")]
+position = Vector2(8104, 255)
+
+[node name="2spikes17" parent="." unique_id=1229227717 instance=ExtResource("5_vvpoo")]
+position = Vector2(8180, 255)
+
+[node name="Spikebig9" parent="." unique_id=1245749207 instance=ExtResource("2_iwbi1")]
+position = Vector2(8236, 245)
+
+[node name="2spikes18" parent="." unique_id=1045748318 instance=ExtResource("5_vvpoo")]
+position = Vector2(8103, 64.00001)
+rotation = -3.1541483
+
+[node name="Spikebig10" parent="." unique_id=1596701179 instance=ExtResource("2_iwbi1")]
+position = Vector2(8238, 74.000015)
+rotation = 3.1308331
+
+[node name="2spikes19" parent="." unique_id=1507426706 instance=ExtResource("5_vvpoo")]
+position = Vector2(8180, 65)
+rotation = 3.1371424

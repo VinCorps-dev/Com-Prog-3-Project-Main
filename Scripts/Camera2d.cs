@@ -11,7 +11,7 @@ public partial class Camera2d : Camera2D
 	[ExportGroup("Level Limits")]
 	[Export] public bool EnableLimits { get; set; } = true;
 	[Export] public int LimitLeftPixel { get; set; } = 0;
-	[Export] public int LimitRightPixel { get; set; } = 1920;
+	[Export] public int LimitRightPixel { get; set; } = 6000;
 	[Export] public int LimitTopPixel { get; set; } = 0;
 	[Export] public int LimitBottomPixel { get; set; } = 1080;
 

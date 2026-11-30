@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmad2aeqhkxml"]
 
-[ext_resource type="Script" uid="uid://c2n6kalqj306j" path="res://Scenes/Level 1/HazardCollision.cs" id="1_0iike"]
+[ext_resource type="Script" uid="uid://c2n6kalqj306j" path="res://Scenes/Level 2/HazardCollision.cs" id="1_0iike"]
 [ext_resource type="Texture2D" uid="uid://bx832y4psjxdc" path="res://Assets/Traps And Weapons/Spikes/Spikebig.png" id="2_5ixwg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nq8uq"]
@@ -14,6 +14,7 @@ collision_mask = 3
 script = ExtResource("1_0iike")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1156857650]
+texture_filter = 1
 position = Vector2(0.75, 0)
 shape = SubResource("RectangleShape2D_nq8uq")
 

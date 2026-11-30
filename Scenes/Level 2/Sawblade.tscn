@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://nlkom12uibaf"]
 
 [ext_resource type="Texture2D" uid="uid://dhr8qr4psh2ua" path="res://Assets/Traps And Weapons/Sawblade/sawblade.png" id="1_j7cts"]
-[ext_resource type="Script" uid="uid://c2n6kalqj306j" path="res://Scenes/Level 1/HazardCollision.cs" id="1_l226x"]
-[ext_resource type="Script" uid="uid://cqrsomhw5fcud" path="res://Scenes/Level 1/Hazards/sawblade1.cs" id="2_j7cts"]
+[ext_resource type="Script" uid="uid://c2n6kalqj306j" path="res://Scenes/Level 2/HazardCollision.cs" id="1_l226x"]
+[ext_resource type="Script" uid="uid://cqrsomhw5fcud" path="res://Scenes/Level 2/Hazards/sawblade1.cs" id="2_j7cts"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ooer1"]
 radius = 28.442924

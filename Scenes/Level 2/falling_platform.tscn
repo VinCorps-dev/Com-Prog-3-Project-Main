@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://4i786ywfeynm"]
+
+[ext_resource type="Script" uid="uid://bflntd6qmrvxe" path="res://Scenes/Level 2/Fallingplatformanim.cs" id="2_1im62"]
+[ext_resource type="Texture2D" uid="uid://4hfj64uju50v" path="res://Assets/Floating platform/floating_moving platform.png" id="2_27lft"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nq8uq"]
+size = Vector2(47.5, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1w18"]
+size = Vector2(46, 12)
+
+[node name="Falling Platform" type="RigidBody2D" unique_id=1133082929]
+script = ExtResource("2_1im62")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589626353]
+position = Vector2(0.75, -13)
+shape = SubResource("RectangleShape2D_nq8uq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=31697136]
+position = Vector2(1, -12)
+scale = Vector2(0.75, 0.78125)
+texture = ExtResource("2_27lft")
+
+[node name="DetectorArea" type="Area2D" parent="." unique_id=850219175]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorArea" unique_id=1882719592]
+position = Vector2(1, -37)
+shape = SubResource("RectangleShape2D_u1w18")

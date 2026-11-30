@@ -9,7 +9,6 @@ public partial class Fallingplatformanim : RigidBody2D
 	private float _timer = 0.0f;
 
 	private Area2D _detectorArea;
-	private AnimatedSprite2D _animatedSprite;
 
 	// Para maalala ang orihinal na pwesto
 	private Transform2D _startTransform;
@@ -27,15 +26,7 @@ public partial class Fallingplatformanim : RigidBody2D
 		FreezeMode = FreezeModeEnum.Static;
 
 		_detectorArea = GetNode<Area2D>("DetectorArea");
-		_animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-
 		_detectorArea.BodyEntered += OnBodyEntered;
-
-		// I-play ang Idle animation at hayaan itong mag-loop tuloy-tuloy
-		if (_animatedSprite != null && _animatedSprite.SpriteFrames != null && _animatedSprite.SpriteFrames.HasAnimation("Idle"))
-		{
-			_animatedSprite.Play("Idle");
-		}
 	}
 
 	private void OnBodyEntered(Node2D body)

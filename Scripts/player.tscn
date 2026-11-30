@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c11l2djogkgkx"]
 
-[ext_resource type="Script" uid="uid://rupbhwd1kpwb" path="res://Scenes/Level 1/Player.cs" id="1_xuafd"]
+[ext_resource type="Script" uid="uid://rupbhwd1kpwb" path="res://Scenes/Level 2/Player.cs" id="1_xuafd"]
 [ext_resource type="Script" uid="uid://6g5pog21yj5r" path="res://Scripts/Camera2d.cs" id="2_pymhh"]
 [ext_resource type="Texture2D" uid="uid://bs1txmrmud2g2" path="res://Sprites/dash/dash1.png" id="2_sbh1q"]
 [ext_resource type="Texture2D" uid="uid://box2iovkmmij8" path="res://Sprites/dash/dash5.png" id="3_pymhh"]
@@ -31,7 +31,9 @@
 [ext_resource type="Texture2D" uid="uid://bs6n7m0hbhdn7" path="res://Sprites/run/finalrun3.png" id="28_tir3h"]
 [ext_resource type="Texture2D" uid="uid://dyk6jx2xf0x3t" path="res://Sprites/run/finalrun5.png" id="29_lc0oe"]
 [ext_resource type="Texture2D" uid="uid://ba1464ursdm6r" path="res://Sprites/run/finalrun4.png" id="30_fqddw"]
-[ext_resource type="Script" uid="uid://dtr2eufmpdve2" path="res://Scenes/Level 1/AnimatedSprite2d.cs" id="31_3jkpd"]
+[ext_resource type="Script" uid="uid://dtr2eufmpdve2" path="res://Scenes/Level 2/AnimatedSprite2d.cs" id="31_3jkpd"]
+[ext_resource type="Script" uid="uid://csj5umue34o8m" path="res://Scripts/HeartsUi.cs" id="33_6xpci"]
+[ext_resource type="Texture2D" uid="uid://d1i7m25jwbvu7" path="res://Assets/Hearts/Hearto.png" id="33_pymhh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gysh"]
 size = Vector2(28, 42)
@@ -156,6 +158,7 @@ animations = [{
 
 [node name="Player" type="CharacterBody2D" unique_id=144759165]
 script = ExtResource("1_xuafd")
+CamRight = 7500
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=776602168]
 position = Vector2(7, -20)
@@ -166,15 +169,68 @@ position = Vector2(1, 1)
 offset = Vector2(0.5, 0)
 limit_left = 0
 limit_top = 0
-limit_right = 1920
+limit_right = 6000
 limit_bottom = 540
 editor_draw_limits = true
 script = ExtResource("2_pymhh")
+LimitRightPixel = 8500
 
 [node name="PlayerAnimation" type="AnimatedSprite2D" parent="." unique_id=1692825349]
 texture_filter = 1
 position = Vector2(3.9999998, -15)
 scale = Vector2(1.03125, 1.03125)
 sprite_frames = SubResource("SpriteFrames_u1w18")
-animation = &"dash"
+animation = &"jump"
 script = ExtResource("31_3jkpd")
+
+[node name="Hearts Ui" type="CanvasLayer" parent="." unique_id=202892024]
+layer = 6
+script = ExtResource("33_6xpci")
+
+[node name="Hearts Container" type="HBoxContainer" parent="Hearts Ui" unique_id=1651416366]
+visibility_layer = 9
+z_index = 6
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[node name="TextureRect" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=1508227715]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("33_pymhh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=188889099]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("33_pymhh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=1960548761]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("33_pymhh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=630777157]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("33_pymhh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="Hearts Ui/Hearts Container" unique_id=931983090]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("33_pymhh")
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://mnneigt5n6s1"]
+
+[ext_resource type="Script" uid="uid://bgbdx6cmg3fwa" path="res://Scripts/Main Menu Scripts/MainMenuController.cs" id="1_7sx56"]
+[ext_resource type="Texture2D" uid="uid://dgxrvrjl35o5h" path="res://Assets/Menu Ui/start.png" id="2_cteh3"]
+[ext_resource type="Texture2D" uid="uid://cd00khciolqy2" path="res://Assets/Menu Ui/settings.png" id="3_2qqs5"]
+[ext_resource type="Texture2D" uid="uid://wnnvwanuyquh" path="res://Assets/Menu Ui/quit.png" id="4_6pvkj"]
+[ext_resource type="Texture2D" uid="uid://x73qg3sg44vo" path="res://Assets/Background/layer1.png" id="5_cd8jd"]
+
+[node name="Main Menu" type="Node2D" unique_id=688095912]
+
+[node name="Button Controller" type="Control" parent="." unique_id=14172361]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7sx56")
+
+[node name="Start" type="Button" parent="Button Controller" unique_id=726443682]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 205.0
+offset_right = 574.0
+offset_bottom = 288.0
+text = "START
+"
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Controller/Start" unique_id=695467097]
+position = Vector2(98.875015, 41.437496)
+scale = Vector2(0.24475306, 0.29372787)
+texture = ExtResource("2_cteh3")
+
+[node name="Settings" type="Button" parent="Button Controller" unique_id=1041460588]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 304.0
+offset_right = 573.0
+offset_bottom = 391.0
+text = "OPTIONS
+
+"
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Controller/Settings" unique_id=1424633495]
+position = Vector2(100.25001, 42.74999)
+scale = Vector2(0.23988098, 0.2893835)
+texture = ExtResource("3_2qqs5")
+
+[node name="Quit" type="Button" parent="Button Controller" unique_id=2123738298]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 407.0
+offset_right = 576.0
+offset_bottom = 491.0
+text = "QUIT"
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Controller/Quit" unique_id=572445594]
+position = Vector2(98.25002, 39.499996)
+scale = Vector2(0.24702373, 0.27835044)
+texture = ExtResource("4_6pvkj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1359273683]
+z_index = -1
+position = Vector2(481, 272)
+texture = ExtResource("5_cd8jd")
+
+[node name="Label" type="Label" parent="." unique_id=388433553]
+offset_left = 195.0
+offset_top = 11.0
+offset_right = 785.0
+offset_bottom = 248.0
+theme_override_colors/font_color = Color(0, 0.9411765, 1, 1)
+theme_override_font_sizes/font_size = 29
+text = "SYSTEM QUEST: THE LOST KNOWLEDGE
+"
+horizontal_alignment = 1
+vertical_alignment = 1

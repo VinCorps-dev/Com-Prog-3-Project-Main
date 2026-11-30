@@ -20,13 +20,32 @@ public partial class Player : CharacterBody2D
 
 	// Fall Death, Position Clamping & Dynamic Respawn
 	[ExportGroup("Level Boundaries & Death")]
-	[Export] public float FallDeathY { get; set; } = 1000.0f; // Instantly dies if Y goes past this pixel value
+	[Export] public float FallDeathY { get; set; } = 1000.0f;
 	[Export] public bool LockToBoundaries { get; set; } = true;
-	[Export] public float MinX { get; set; } = 0f;          // Left edge limit (in pixels)
-	[Export] public float MaxX { get; set; } = 180000f;     // Right edge limit (in pixels)
+	[Export] public float MinX { get; set; } = 0f;
+	[Export] public float MaxX { get; set; } = 8500f;
+
+	// Camera limits (editable per level in the Inspector)
+	[ExportGroup("Camera Limits")]
+	[Export] public int CamLeft { get; set; } = 0;
+	[Export] public int CamRight { get; set; } = 8500;
+	[Export] public int CamTop { get; set; } = 0;
+	[Export] public int CamBottom { get; set; } = 540;
 
 	// Stores the active checkpoint location (defaults to starting position)
 	public Vector2 RespawnPosition { get; set; }
+
+	// ---------------- HEALTH SYSTEM ----------------
+	[Signal] public delegate void HealthChangedEventHandler(int current, int max);
+
+	[ExportGroup("Health")]
+	[Export] public int MaxHealth { get; set; } = 5;
+	[Export] public float InvincibleTime { get; set; } = 1.0f;
+	public int Health { get; private set; } = 5;
+	private bool _isDead = false;
+	private float _invincibleTimer = 0.0f;
+	private CanvasItem _sprite;
+	// -----------------------------------------------
 
 	// Helper Timers for Game-Feel (Coyote & Buffering)
 	[ExportGroup("Timers & Feels")]
@@ -65,6 +84,32 @@ public partial class Player : CharacterBody2D
 	{
 		// Set initial respawn point to wherever the player is placed in the scene
 		RespawnPosition = GlobalPosition;
+
+		// Start with full health
+		Health = MaxHealth;
+
+		// Sprite used for the blink effect
+		_sprite = GetNodeOrNull<CanvasItem>("PlayerAnimation");
+
+		// Runs after every node is ready, so nothing can overwrite it
+		CallDeferred(nameof(SetupCamera));
+	}
+
+	private void SetupCamera()
+	{
+		Camera2D cam = FindChild("Camera2D", true, false) as Camera2D ?? GetViewport().GetCamera2D();
+		if (cam == null)
+		{
+			GD.Print("CAMERA NOT FOUND");
+			return;
+		}
+
+		cam.LimitLeft = CamLeft;
+		cam.LimitRight = CamRight;
+		cam.LimitTop = CamTop;
+		cam.LimitBottom = CamBottom;
+
+		GD.Print("CAMERA LIMIT SET -> Right = ", cam.LimitRight);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -72,9 +117,21 @@ public partial class Player : CharacterBody2D
 		float dt = (float)delta;
 		Vector2 velocity = Velocity;
 
-		// -------------------------------------------------------------
+		// Invincibility countdown + blink
+		if (_invincibleTimer > 0)
+		{
+			_invincibleTimer -= dt;
+
+			if (_sprite != null)
+			{
+				bool faded = ((int)(_invincibleTimer * 15)) % 2 == 0;
+				_sprite.Modulate = new Color(1, 1, 1, faded ? 0.4f : 1.0f);
+
+				if (_invincibleTimer <= 0) _sprite.Modulate = Colors.White;
+			}
+		}
+
 		// FALL DEATH CHECK
-		// -------------------------------------------------------------
 		if (GlobalPosition.Y > FallDeathY)
 		{
 			Die();
@@ -217,18 +274,49 @@ public partial class Player : CharacterBody2D
 	}
 
 	/// <summary>
-	/// Teleports the player to the current active checkpoint and resets movement state.
+	/// Removes one heart. Respawns at the checkpoint, or restarts the level when hearts run out.
 	/// </summary>
 	public void Die()
 	{
-		GD.Print("DIED! Respawning at checkpoint: ", RespawnPosition);
+		// Ignore extra hits while the level is already restarting
+		if (_isDead) return;
+
+		// Ignore repeat hits during the invincibility window
+		if (_invincibleTimer > 0)
+		{
+			// Fell off the map while invincible: send back to checkpoint, no heart lost
+			if (GlobalPosition.Y > FallDeathY)
+			{
+				Velocity = Vector2.Zero;
+				GlobalPosition = RespawnPosition;
+			}
+			return;
+		}
+
+		_invincibleTimer = InvincibleTime;
+
+		// Lose one heart
+		Health--;
+		EmitSignal(SignalName.HealthChanged, Health, MaxHealth);
+		GD.Print("HIT! Hearts left: ", Health);
+
+		// Out of hearts: restart the level
+		if (Health <= 0)
+		{
+			_isDead = true;
+			SetPhysicsProcess(false);
+			GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
+			return;
+		}
+
+		// Still alive: respawn at the last checkpoint
+		GD.Print("Respawning at checkpoint: ", RespawnPosition);
 		GetTree().CallGroup("FallingPlatforms", "ResetPlatform");
 		Velocity = Vector2.Zero;
 		_isDashing = false;
 		_freezeTimer = 0.0f;
 		_canDash = true;
 
-		// Warp back to the latest checkpoint position
 		GlobalPosition = RespawnPosition;
 	}
 
