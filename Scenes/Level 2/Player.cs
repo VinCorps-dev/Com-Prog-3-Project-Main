@@ -287,6 +287,8 @@ public partial class Player : CharacterBody2D
 			// Fell off the map while invincible: send back to checkpoint, no heart lost
 			if (GlobalPosition.Y > FallDeathY)
 			{
+				GetTree().CallGroup("FallingPlatforms", "ResetPlatform");
+				GetTree().CallGroup("BossEncounters", "ResetEncounter");
 				Velocity = Vector2.Zero;
 				GlobalPosition = RespawnPosition;
 			}
@@ -312,6 +314,7 @@ public partial class Player : CharacterBody2D
 		// Still alive: respawn at the last checkpoint
 		GD.Print("Respawning at checkpoint: ", RespawnPosition);
 		GetTree().CallGroup("FallingPlatforms", "ResetPlatform");
+		GetTree().CallGroup("BossEncounters", "ResetEncounter");
 		Velocity = Vector2.Zero;
 		_isDashing = false;
 		_freezeTimer = 0.0f;

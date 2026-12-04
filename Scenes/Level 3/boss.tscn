@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://8l65cohy63rm"]
+
+[ext_resource type="Script" uid="uid://xqhyxqpcif6q" path="res://Bosslogic.cs" id="1_ocexc"]
+[ext_resource type="Texture2D" uid="uid://ssfxs0bb26wq" path="res://Sprites/Boss/Dash/bossing musta1.png" id="2_fwbkm"]
+[ext_resource type="Texture2D" uid="uid://dgel8i2t4ws7q" path="res://Sprites/Boss/Dash/bossing musta2.png" id="3_hi0aa"]
+[ext_resource type="Texture2D" uid="uid://co6ele1345un5" path="res://Sprites/Boss/Dash/bossing musta3.png" id="4_7cd6m"]
+[ext_resource type="Texture2D" uid="uid://blmxehepmittq" path="res://Sprites/Boss/Dash/bossing musta5.png" id="5_6fyif"]
+[ext_resource type="Texture2D" uid="uid://u4crfoile08c" path="res://Sprites/Boss/Dash/bossing musta4.png" id="6_542pe"]
+[ext_resource type="Texture2D" uid="uid://dq1yx25oq1i5k" path="res://Sprites/Boss/Idle/idle1.png" id="7_8oj37"]
+[ext_resource type="Texture2D" uid="uid://cflw43txr0rye" path="res://Sprites/Boss/Idle/idle2.png" id="8_jp2v4"]
+[ext_resource type="Texture2D" uid="uid://cdbginvd8va0h" path="res://Sprites/Boss/Idle/idle3.png" id="9_y1j6k"]
+[ext_resource type="Texture2D" uid="uid://diiwag4g7mgel" path="res://Sprites/Boss/Idle/idle4.png" id="10_k7woy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c1id"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fwbkm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hi0aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7cd6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6fyif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_542pe")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_8oj37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jp2v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_y1j6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_k7woy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1w18"]
+size = Vector2(74, 91)
+
+[node name="Boss" type="CharacterBody2D" unique_id=1252366612]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_ocexc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=346536406]
+sprite_frames = SubResource("SpriteFrames_4c1id")
+animation = &"dash"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858573363]
+position = Vector2(5, -2.5)
+shape = SubResource("RectangleShape2D_u1w18")

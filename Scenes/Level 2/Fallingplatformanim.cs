@@ -2,28 +2,47 @@ using Godot;
 
 public partial class Fallingplatformanim : RigidBody2D
 {
-	[ExportGroup("Falling Settings")]
-	[Export] public float FallDelay { get; set; } = 0.2f; // Oras bago tuluyang bumagsak
+	private enum Phase
+	{
+		Idle,
+		CountingToFall,
+		WaitingToGlideBack,
+		GlidingBack
+	}
 
-	private bool _isTriggered = false;
+	[ExportGroup("Falling & Respawn Settings")]
+	[Export] public float FallDelay { get; set; } = 0.2f;
+	[Export] public float RespawnDelay { get; set; } = 2.0f;
+	[Export] public float GlideBackSpeed { get; set; } = 450.0f;
+
+	private Phase _phase = Phase.Idle;
 	private float _timer = 0.0f;
 
 	private Area2D _detectorArea;
-
-	// Para maalala ang orihinal na pwesto
+	private CollisionShape2D _collisionShape;
 	private Transform2D _startTransform;
 
 	public override void _Ready()
 	{
-		// I-save ang orihinal na pwesto bago ito mahulog
 		_startTransform = GlobalTransform;
-
-		// Para matawag ng Player kapag namatay (CallGroup)
 		AddToGroup("FallingPlatforms");
 
-		// Siguraduhing naka-freeze siya sa simula para magsilbing matibay na sahig
 		Freeze = true;
 		FreezeMode = FreezeModeEnum.Static;
+		Sleeping = true;
+
+		_collisionShape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+		if (_collisionShape == null)
+		{
+			foreach (Node child in GetChildren())
+			{
+				if (child is CollisionShape2D shape)
+				{
+					_collisionShape = shape;
+					break;
+				}
+			}
+		}
 
 		_detectorArea = GetNode<Area2D>("DetectorArea");
 		_detectorArea.BodyEntered += OnBodyEntered;
@@ -31,59 +50,101 @@ public partial class Fallingplatformanim : RigidBody2D
 
 	private void OnBodyEntered(Node2D body)
 	{
-		// Huwag pansinin ang sarili o anumang RigidBody2D para hindi ma-detect ang sariling platform
 		if (body == this || body is RigidBody2D) return;
 
-		// Suriin kung ito ay ang Player o CharacterBody2D
-		if (!_isTriggered && (body is CharacterBody2D || body.Name == "Player"))
+		if (_phase == Phase.Idle && (body is CharacterBody2D || body.Name == "Player"))
 		{
-			_isTriggered = true;
+			_phase = Phase.CountingToFall;
 			_timer = FallDelay;
-
-			GD.Print("SUCCESS: Tumapak ang Player! Babagsak na sa loob ng " + _timer + "s");
+			GD.Print("Platform triggered -> falling in ", _timer, "s");
 		}
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!_isTriggered) return;
+		float dt = (float)delta;
 
-		_timer -= (float)delta;
-
-		if (_timer <= 0)
+		switch (_phase)
 		{
-			// I-unfreeze para kusang mahulog gamit ang gravity ng RigidBody2D!
-			Freeze = false;
+			case Phase.Idle:
+				break;
 
-			// Patayin muna ang physics process para hindi na umulit ang check
-			// (bubuksan ulit sa ResetPlatform)
-			SetPhysicsProcess(false);
+			case Phase.CountingToFall:
+				_timer -= dt;
+				if (_timer <= 0f)
+				{
+					Sleeping = false;
+					Freeze = false;
+					_phase = Phase.WaitingToGlideBack;
+					_timer = RespawnDelay;
+					GD.Print("Platform fell -> waiting ", _timer, "s to glide back");
+				}
+				break;
+
+			case Phase.WaitingToGlideBack:
+				_timer -= dt;
+				if (_timer <= 0f)
+				{
+					Freeze = true;
+					FreezeMode = FreezeModeEnum.Static;
+					Sleeping = true;
+					LinearVelocity = Vector2.Zero;
+					AngularVelocity = 0f;
+					SetCollisionDisabled(true);
+					Modulate = new Color(1, 1, 1, 0.55f);
+					_phase = Phase.GlidingBack;
+					GD.Print("Platform gliding back to start position");
+				}
+				break;
+
+			case Phase.GlidingBack:
+				Vector2 targetPos = _startTransform.Origin;
+				GlobalPosition = GlobalPosition.MoveToward(targetPos, GlideBackSpeed * dt);
+				Rotation = Mathf.MoveToward(Rotation, _startTransform.Rotation, 10.0f * dt);
+
+				if (GlobalPosition.DistanceTo(targetPos) <= 2.0f)
+				{
+					GlobalTransform = _startTransform;
+					LinearVelocity = Vector2.Zero;
+					AngularVelocity = 0f;
+					Sleeping = true;
+					Modulate = Colors.White;
+					SetCollisionDisabled(false);
+					_phase = Phase.Idle;
+					GD.Print("Platform respawned and ready");
+				}
+				break;
 		}
 	}
 
-	// TAWAGIN ITO KAPAG NAMATAY / NAG-RESPAWN ANG PLAYER
 	public void ResetPlatform()
 	{
-		// Deferred para ligtas kahit tinawag mula sa loob ng physics callback
 		CallDeferred(nameof(DoReset));
 	}
 
 	private void DoReset()
 	{
-		// Ibalik sa frozen para hindi na mahulog
 		Freeze = true;
 		FreezeMode = FreezeModeEnum.Static;
+		Sleeping = true;
 
-		// Patigilin ang anumang galaw
 		LinearVelocity = Vector2.Zero;
 		AngularVelocity = 0f;
 
-		// Ibalik sa orihinal na pwesto
 		GlobalTransform = _startTransform;
+		Modulate = Colors.White;
+		SetCollisionDisabled(false);
 
-		// I-reset ang state
-		_isTriggered = false;
+		_phase = Phase.Idle;
 		_timer = 0.0f;
 		SetPhysicsProcess(true);
+	}
+
+	private void SetCollisionDisabled(bool disabled)
+	{
+		if (_collisionShape != null)
+		{
+			_collisionShape.SetDeferred(CollisionShape2D.PropertyName.Disabled, disabled);
+		}
 	}
 }

@@ -9,11 +9,13 @@
 [node name="Parallax for level 2" type="Node2D" unique_id=1429553619]
 
 [node name="Parallax 5" type="Parallax2D" parent="." unique_id=2096047825]
+texture_filter = 1
 scroll_scale = Vector2(0.1, 0.1)
 repeat_size = Vector2(960, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax 5" unique_id=1722642599]
 z_index = -5
+texture_filter = 1
 position = Vector2(480, 270)
 texture = ExtResource("1_vnisu")
 
@@ -23,6 +25,7 @@ scroll_scale = Vector2(0.2, 0.2)
 repeat_size = Vector2(960, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax 1" unique_id=1435912572]
+texture_filter = 1
 position = Vector2(480, 270)
 texture = ExtResource("1_lh5sx")
 
@@ -32,6 +35,7 @@ scroll_scale = Vector2(0.3, 0.3)
 repeat_size = Vector2(960, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax 2" unique_id=1517551839]
+texture_filter = 1
 position = Vector2(480, 270)
 texture = ExtResource("2_vnisu")
 
@@ -41,6 +45,7 @@ scroll_scale = Vector2(0.6, 0.6)
 repeat_size = Vector2(960, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax 3" unique_id=1560813602]
+texture_filter = 1
 position = Vector2(480, 270)
 texture = ExtResource("3_gog5a")
 
@@ -50,5 +55,6 @@ scroll_scale = Vector2(0.8, 0.8)
 repeat_size = Vector2(960, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax 4" unique_id=1228919248]
+texture_filter = 1
 position = Vector2(480, 270)
 texture = ExtResource("4_b3810")

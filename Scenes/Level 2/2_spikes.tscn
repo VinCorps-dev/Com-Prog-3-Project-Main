@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dkeprulycq76g"]
 
 [ext_resource type="Texture2D" uid="uid://bx832y4psjxdc" path="res://Assets/Traps And Weapons/Spikes/Spikebig.png" id="1_f4o4w"]
+[ext_resource type="Script" uid="uid://c2n6kalqj306j" path="res://Scenes/Level 2/HazardCollision.cs" id="1_tbepw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nq8uq"]
 size = Vector2(77, 23)
@@ -8,6 +9,7 @@ size = Vector2(77, 23)
 [node name="2spikes" type="Node2D" unique_id=1700075039]
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1140996556]
+script = ExtResource("1_tbepw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1267773873]
 position = Vector2(0, -9)

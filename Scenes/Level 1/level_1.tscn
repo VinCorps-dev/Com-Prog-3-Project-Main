@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://4i786ywfeynm" path="res://Scenes/Level 2/falling_platform.tscn" id="6_vvpoo"]
 [ext_resource type="PackedScene" uid="uid://nlkom12uibaf" path="res://Scenes/Level 2/Sawblade.tscn" id="7_gk6vi"]
 [ext_resource type="PackedScene" uid="uid://b7u8pmlr5kr8a" path="res://Scenes/Level 2/checkpoint.tscn" id="8_cfp1e"]
+[ext_resource type="PackedScene" uid="uid://8l65cohy63rm" path="res://Scenes/Level 3/boss.tscn" id="9_6g6qt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wct5o"]
 texture = ExtResource("2_vvpoo")
@@ -69,8 +70,13 @@ tile_set = SubResource("TileSet_w4ye8")
 position = Vector2(7525, 65)
 
 [node name="Player" parent="." unique_id=144759165 instance=ExtResource("3_wct5o")]
-position = Vector2(5857.999, 119.87909)
+position = Vector2(269, 311)
 CamRight = 8500
+
+[node name="Boss" parent="." unique_id=1252366612 instance=ExtResource("9_6g6qt")]
+z_index = 2
+position = Vector2(-108, 337)
+PlayerPath = NodePath("../Player")
 
 [node name="2spikes" parent="." unique_id=1700075039 instance=ExtResource("5_vvpoo")]
 position = Vector2(615, 253)
