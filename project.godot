@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ComProg 3 Project Main"
-run/main_scene="uid://d0bo18c4wdoyl"
+run/main_scene="uid://d30wnkdlfoomk"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
 [display]

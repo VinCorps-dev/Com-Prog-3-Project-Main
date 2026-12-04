@@ -1,0 +1,232 @@
+[gd_scene format=4 uid="uid://d30wnkdlfoomk"]
+
+[ext_resource type="PackedScene" uid="uid://bifccqcaaqomq" path="res://Scenes/Level 3/parallax_for_level_3.tscn" id="1_jbvcp"]
+[ext_resource type="Script" uid="uid://csiu53emc471v" path="res://Scenes/Level 3/Level3Manager.cs" id="1_q5lo3"]
+[ext_resource type="Texture2D" uid="uid://dlyh0xragiwuq" path="res://Assets/TileMap/tile sheet.png" id="2_d3ayk"]
+[ext_resource type="PackedScene" uid="uid://c8hc0bm1dqdh5" path="res://Scenes/Level 2/player.tscn" id="3_b5ovp"]
+[ext_resource type="PackedScene" uid="uid://8l65cohy63rm" path="res://Scenes/Level 3/boss.tscn" id="4_d3ayk"]
+[ext_resource type="Texture2D" uid="uid://cb7yf6q35fco5" path="res://Assets/Shards/1.png" id="5_b5ovp"]
+[ext_resource type="Script" uid="uid://ba82cteqlcywb" path="res://Scenes/Level 3/Shard.cs" id="5_y2r12"]
+[ext_resource type="Texture2D" uid="uid://dokqelvd7rsib" path="res://Assets/Shards/2.png" id="7_q5lo3"]
+[ext_resource type="Texture2D" uid="uid://bic1vtxuq01fb" path="res://Assets/Shards/3.png" id="8_7ew0c"]
+[ext_resource type="Texture2D" uid="uid://c3qqbx4ba5e2v" path="res://Assets/Shards/4.png" id="9_m1byl"]
+[ext_resource type="PackedScene" uid="uid://moujuwrjk6pr" path="res://Scenes/Level 3/shard_hud.tscn" id="11_7ew0c"]
+[ext_resource type="PackedScene" uid="uid://4i786ywfeynm" path="res://Scenes/Level 2/falling_platform.tscn" id="12_64tnd"]
+[ext_resource type="PackedScene" uid="uid://nlkom12uibaf" path="res://Scenes/Level 2/Sawblade.tscn" id="13_nnpfe"]
+[ext_resource type="PackedScene" uid="uid://dkeprulycq76g" path="res://Scenes/Level 2/2_spikes.tscn" id="14_nnpfe"]
+[ext_resource type="PackedScene" uid="uid://cmad2aeqhkxml" path="res://Scenes/Level 2/spikebig.tscn" id="15_abqwo"]
+[ext_resource type="PackedScene" uid="uid://b7u8pmlr5kr8a" path="res://Scenes/Level 2/checkpoint.tscn" id="16_23nhl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d4wtr"]
+texture = ExtResource("2_d3ayk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_e7uie"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/3 = SubResource("TileSetAtlasSource_d4wtr")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u1w18"]
+radius = 39.0
+height = 88.0
+
+[node name="Level 3" type="Node2D" unique_id=833679576]
+script = ExtResource("1_q5lo3")
+
+[node name="Parallax for Level 3" parent="." unique_id=704412116 instance=ExtResource("1_jbvcp")]
+metadata/_edit_lock_ = true
+
+[node name="Main Tiles" type="TileMapLayer" parent="." unique_id=1904315386]
+z_index = 2
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAOAAMAAwABAAAAAAARAAUAAwAAAAAAAAARAAYAAwAAAAEAAAASAAUAAwABAAAAAAASAAYAAwABAAEAAAATAAUAAwACAAAAAAATAAYAAwACAAEAAAARAAcAAwAAAAEAAAASAAcAAwABAAEAAAATAAcAAwACAAEAAAARAAgAAwAAAAIAAAASAAgAAwABAAIAAAATAAgAAwACAAIAAAAfAAQAAwAAAAAAAAAfAAUAAwAAAAEAAAAgAAQAAwABAAAAAAAgAAUAAwABAAEAAAAhAAQAAwACAAAAAAAhAAUAAwACAAEAAAAgAAYAAwABAAEAAAAgAAcAAwABAAEAAAAgAAgAAwABAAIAAAAhAAYAAwACAAEAAAAhAAcAAwACAAEAAAAhAAgAAwACAAEAAAAfAAYAAwAAAAEAAAAfAAcAAwAAAAEAAAAfAAgAAwAAAAEAAAArAAMAAwAAAAAAAAAsAAMAAwACAAAAAAAAAAYAAwAAAAAAAAAAAAcAAwAAAAEAAAABAAYAAwABAAAAAAABAAcAAwABAAEAAAACAAYAAwACAAAAAAACAAcAAwACAAEAAAAAAAgAAwAAAAIAAAABAAgAAwABAAIAAAACAAgAAwACAAIAAAAvAAUAAwAAAAAAAAAvAAYAAwAAAAEAAAAvAAcAAwAAAAIAAAAwAAUAAwABAAAAAAAwAAYAAwABAAEAAAAwAAcAAwABAAIAAAAxAAUAAwACAAAAAAAxAAYAAwACAAEAAAAxAAcAAwACAAIAAAAvAAgAAwAAAAIAAAAwAAgAAwABAAIAAAAxAAgAAwACAAIAAAA5AAIAAwAFAAAAADA5AAEAAwAFAAEAADA5AAAAAwAFAAIAADA6AAIAAwAEAAAAADA6AAEAAwAEAAEAADA6AAAAAwAEAAIAADA7AAIAAwADAAAAADA7AAEAAwADAAEAADA7AAAAAwADAAIAADBAAAMAAwAAAAAAAABAAAQAAwAAAAEAAABAAAUAAwAAAAIAAABBAAMAAwABAAAAAABBAAQAAwABAAEAAABBAAUAAwABAAEAAABCAAMAAwACAAAAAABCAAQAAwACAAEAAABCAAUAAwACAAIAAABBAAYAAwABAAEAAABBAAcAAwABAAEAAABBAAgAAwABAAIAAABCAAYAAwACAAEAAABCAAcAAwACAAEAAABCAAgAAwACAAEAAABAAAYAAwAAAAEAAABAAAcAAwAAAAEAAABAAAgAAwAAAAEAAAA=")
+tile_set = SubResource("TileSet_e7uie")
+
+[node name="Player" parent="." unique_id=144759165 instance=ExtResource("3_b5ovp")]
+position = Vector2(83.42691, 332.84003)
+
+[node name="Boss" parent="." unique_id=1252366612 instance=ExtResource("4_d3ayk")]
+z_index = 2
+position = Vector2(-302.5111, 390.0276)
+PlayerPath = NodePath("../Player")
+
+[node name="Shard" type="Area2D" parent="." unique_id=1349499794]
+position = Vector2(2075.987, 194.56781)
+script = ExtResource("5_y2r12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shard" unique_id=862134872]
+position = Vector2(60.01294, 13.43219)
+shape = SubResource("CapsuleShape2D_u1w18")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shard/CollisionShape2D" unique_id=402493133]
+texture_filter = 1
+scale = Vector2(1.4687499, 1.421875)
+texture = ExtResource("5_b5ovp")
+
+[node name="Shard2" type="Area2D" parent="." unique_id=1140153039]
+position = Vector2(4135.8076, 96.77429)
+script = ExtResource("5_y2r12")
+ShardIndex = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shard2" unique_id=1996107008]
+position = Vector2(57.192383, 39.225708)
+shape = SubResource("CapsuleShape2D_u1w18")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shard2/CollisionShape2D" unique_id=476733601]
+texture_filter = 1
+scale = Vector2(1.4687499, 1.421875)
+texture = ExtResource("7_q5lo3")
+
+[node name="Shard3" type="Area2D" parent="." unique_id=1322941039]
+position = Vector2(1527.8972, -168.97122)
+script = ExtResource("5_y2r12")
+ShardIndex = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shard3" unique_id=893238398]
+shape = SubResource("CapsuleShape2D_u1w18")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shard3/CollisionShape2D" unique_id=968803026]
+texture_filter = 1
+scale = Vector2(1.4687499, 1.421875)
+texture = ExtResource("8_7ew0c")
+
+[node name="Shard4" type="Area2D" parent="." unique_id=1533208497]
+position = Vector2(1693.8967, -163.78372)
+script = ExtResource("5_y2r12")
+ShardIndex = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shard4" unique_id=642284196]
+shape = SubResource("CapsuleShape2D_u1w18")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shard4/CollisionShape2D" unique_id=1483994227]
+texture_filter = 1
+scale = Vector2(1.4687499, 1.421875)
+texture = ExtResource("9_m1byl")
+
+[node name="ShardHud" parent="." unique_id=326396573 instance=ExtResource("11_7ew0c")]
+
+[node name="Falling Platform" parent="." unique_id=1133082929 instance=ExtResource("12_64tnd")]
+position = Vector2(339, 375)
+
+[node name="Sawblade" parent="." unique_id=1965843604 instance=ExtResource("13_nnpfe")]
+position = Vector2(474, 262)
+
+[node name="Sawblade2" parent="." unique_id=515996671 instance=ExtResource("13_nnpfe")]
+position = Vector2(473, 199)
+
+[node name="Falling Platform2" parent="." unique_id=922804065 instance=ExtResource("12_64tnd")]
+position = Vector2(606, 183)
+
+[node name="2spikes" parent="." unique_id=1700075039 instance=ExtResource("14_nnpfe")]
+position = Vector2(1125, 320)
+
+[node name="Spikebig" parent="." unique_id=2308690 instance=ExtResource("15_abqwo")]
+position = Vector2(1262, 311)
+
+[node name="Falling Platform3" parent="." unique_id=1651666060 instance=ExtResource("12_64tnd")]
+position = Vector2(1419, 213)
+
+[node name="Sawblade3" parent="." unique_id=1854307273 instance=ExtResource("13_nnpfe")]
+position = Vector2(1527, 280)
+
+[node name="Sawblade4" parent="." unique_id=157909411 instance=ExtResource("13_nnpfe")]
+position = Vector2(1572, 326)
+
+[node name="Falling Platform4" parent="." unique_id=1567679770 instance=ExtResource("12_64tnd")]
+position = Vector2(1758, 435)
+
+[node name="Sawblade5" parent="." unique_id=1282734591 instance=ExtResource("13_nnpfe")]
+position = Vector2(1623, 367)
+
+[node name="Sawblade6" parent="." unique_id=919884432 instance=ExtResource("13_nnpfe")]
+position = Vector2(2273, 68)
+
+[node name="Sawblade7" parent="." unique_id=659684201 instance=ExtResource("13_nnpfe")]
+position = Vector2(2272, 212)
+
+[node name="Falling Platform5" parent="." unique_id=301246681 instance=ExtResource("12_64tnd")]
+position = Vector2(2432, 279)
+
+[node name="Sawblade8" parent="." unique_id=851716523 instance=ExtResource("13_nnpfe")]
+position = Vector2(2591, 64)
+
+[node name="Sawblade9" parent="." unique_id=1972241869 instance=ExtResource("13_nnpfe")]
+position = Vector2(2592, 216)
+
+[node name="Spikebig2" parent="." unique_id=1619815629 instance=ExtResource("15_abqwo")]
+position = Vector2(3029, 310)
+
+[node name="2spikes2" parent="." unique_id=322169883 instance=ExtResource("14_nnpfe")]
+position = Vector2(3086, 320)
+
+[node name="2spikes3" parent="." unique_id=1110571919 instance=ExtResource("14_nnpfe")]
+position = Vector2(3161, 320)
+
+[node name="Falling Platform6" parent="." unique_id=563105870 instance=ExtResource("12_64tnd")]
+position = Vector2(3318, 218)
+
+[node name="Falling Platform7" parent="." unique_id=1346878592 instance=ExtResource("12_64tnd")]
+position = Vector2(3565, 380)
+
+[node name="Falling Platform8" parent="." unique_id=1996294184 instance=ExtResource("12_64tnd")]
+position = Vector2(3926, 378)
+
+[node name="2spikes4" parent="." unique_id=1776296864 instance=ExtResource("14_nnpfe")]
+position = Vector2(3687.9998, 191.99997)
+rotation = 3.1429791
+
+[node name="2spikes5" parent="." unique_id=851087203 instance=ExtResource("14_nnpfe")]
+position = Vector2(3765, 192.99997)
+rotation = 3.1407626
+
+[node name="Spikebig3" parent="." unique_id=1793073462 instance=ExtResource("15_abqwo")]
+position = Vector2(3822.0002, 203)
+rotation = 3.134433
+
+[node name="Sawblade10" parent="." unique_id=1475041431 instance=ExtResource("13_nnpfe")]
+position = Vector2(3670, 464)
+
+[node name="Sawblade11" parent="." unique_id=1618058804 instance=ExtResource("13_nnpfe")]
+position = Vector2(3751, 464)
+
+[node name="Sawblade12" parent="." unique_id=278645486 instance=ExtResource("13_nnpfe")]
+position = Vector2(3829, 464)
+
+[node name="Checkpoint" parent="." unique_id=390359410 instance=ExtResource("16_23nhl")]
+position = Vector2(2038, 258)

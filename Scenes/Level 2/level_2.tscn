@@ -190,7 +190,6 @@ sources/0 = SubResource("TileSetAtlasSource_8ffim")
 [node name="player" parent="." unique_id=144759165 instance=ExtResource("1_hlre0")]
 z_index = 2
 position = Vector2(59.300354, 482.61725)
-MaxX = 8500.0
 
 [node name="CollisionShape2D" parent="player" index="0" unique_id=776602168]
 metadata/_edit_lock_ = true
@@ -285,9 +284,6 @@ position = Vector2(1952, 30)
 
 [node name="Spikebig10" parent="." unique_id=1852257300 instance=ExtResource("5_okuqo")]
 position = Vector2(2195, 183)
-
-[node name="Spikebig11" parent="." unique_id=1466846137 instance=ExtResource("5_okuqo")]
-position = Vector2(2284, 182)
 
 [node name="Falling Platform5" parent="." unique_id=1743663674 instance=ExtResource("7_ws1pn")]
 position = Vector2(2373, 408)
@@ -390,7 +386,7 @@ rotation = -1.5905842
 position = Vector2(39.012123, -0.228261)
 
 [node name="Sawblade15" parent="." unique_id=134242534 instance=ExtResource("4_vsis4")]
-position = Vector2(5407, 282)
+position = Vector2(5409, 296)
 
 [node name="Spikebig16" parent="." unique_id=1858278368 instance=ExtResource("5_okuqo")]
 position = Vector2(5751.9995, 147.99998)
@@ -437,9 +433,6 @@ position = Vector2(6670, 280)
 [node name="Sawblade21" parent="." unique_id=1414630357 instance=ExtResource("4_vsis4")]
 position = Vector2(6756, 145)
 
-[node name="Spikebig18" parent="." unique_id=1698024143 instance=ExtResource("5_okuqo")]
-position = Vector2(7121, 374)
-
 [node name="Sawblade22" parent="." unique_id=701102537 instance=ExtResource("4_vsis4")]
 position = Vector2(7334, 154)
 
@@ -466,5 +459,8 @@ position = Vector2(8262, 50)
 
 [node name="Sawblade28" parent="." unique_id=519018037 instance=ExtResource("4_vsis4")]
 position = Vector2(8267, 232)
+
+[node name="Spikebig11" parent="." unique_id=516564009 instance=ExtResource("5_okuqo")]
+position = Vector2(7214, 374)
 
 [editable path="player"]

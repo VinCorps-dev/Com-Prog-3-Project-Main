@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cr63hgc5v0s3c"]
+
+[ext_resource type="Script" uid="uid://ba82cteqlcywb" path="res://Scenes/Level 3/Shard.cs" id="1_dc138"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u1w18"]
+radius = 39.0
+height = 88.0
+
+[node name="Shard" type="Area2D" unique_id=1349499794]
+script = ExtResource("1_dc138")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=402493133]
+texture_filter = 1
+scale = Vector2(1.4687499, 1.421875)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=862134872]
+shape = SubResource("CapsuleShape2D_u1w18")
