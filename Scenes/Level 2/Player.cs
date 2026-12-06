@@ -323,6 +323,19 @@ public partial class Player : CharacterBody2D
 		GlobalPosition = RespawnPosition;
 	}
 
+	/// <summary>
+	/// Restores up to <paramref name="amount"/> hearts without exceeding <see cref="MaxHealth"/>.
+	/// </summary>
+	public void Heal(int amount)
+	{
+		if (_isDead || amount <= 0 || Health >= MaxHealth)
+			return;
+
+		Health = Mathf.Min(Health + amount, MaxHealth);
+		EmitSignal(SignalName.HealthChanged, Health, MaxHealth);
+		GD.Print($"HEALED! Hearts now: {Health}/{MaxHealth}");
+	}
+
 	private void ClampHorizontalPosition()
 	{
 		if (!LockToBoundaries) return;

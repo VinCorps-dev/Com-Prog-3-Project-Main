@@ -2,7 +2,10 @@ using Godot;
 
 public partial class Checkpoint : Area2D
 {
-	private bool _isActivated = false;
+	[Export] public int HeartsToRestore { get; set; } = 3;
+
+	private bool _respawnSet = false;
+	private bool _healUsed = false;
 
 	public override void _Ready()
 	{
@@ -11,18 +14,22 @@ public partial class Checkpoint : Area2D
 
 	private void OnBodyEntered(Node2D body)
 	{
-		GD.Print("Something entered checkpoint: ", body.Name);
+		if (body is not Player player)
+			return;
 
-		if (!_isActivated && body is Player player)
+		// Set respawn position on first contact
+		if (!_respawnSet)
 		{
-			// Update the player's respawn position to this checkpoint's coordinates
 			player.RespawnPosition = GlobalPosition;
-			_isActivated = true;
-
-			// Optional: Trigger an activation animation or visual change here
-			// GetNode<AnimatedSprite2D>("AnimatedSprite2D").Play("activated");
-
+			_respawnSet = true;
 			GD.Print("SUCCESS: Respawn position set to: ", GlobalPosition);
+		}
+
+		// Only spend the heal if health is below max and hasn't been used yet
+		if (!_healUsed && player.Health < player.MaxHealth)
+		{
+			player.Heal(HeartsToRestore);
+			_healUsed = true;
 		}
 	}
 }
