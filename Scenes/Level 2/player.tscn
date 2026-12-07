@@ -34,6 +34,9 @@
 [ext_resource type="Script" uid="uid://dtr2eufmpdve2" path="res://Scenes/Level 2/AnimatedSprite2d.cs" id="31_wohnl"]
 [ext_resource type="Script" uid="uid://csj5umue34o8m" path="res://Scripts/HeartsUi.cs" id="33_yofyo"]
 [ext_resource type="Texture2D" uid="uid://d1i7m25jwbvu7" path="res://Assets/Hearts/Hearto.png" id="34_dfrmo"]
+[ext_resource type="AudioStream" uid="uid://sokfqrt0yugd" path="res://Assets/Sounds/Jump.mp3" id="35_lxm6d"]
+[ext_resource type="AudioStream" uid="uid://dg45qwunacxbm" path="res://Assets/Sounds/Dash.mp3" id="36_m4lxg"]
+[ext_resource type="AudioStream" uid="uid://b7okqtth63amp" path="res://Assets/Sounds/Hit.wav" id="37_m4lxg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gysh"]
 size = Vector2(29.5, 45.5)
@@ -235,3 +238,12 @@ layout_mode = 2
 texture = ExtResource("34_dfrmo")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="JumpSfx" type="AudioStreamPlayer" parent="." unique_id=741182881]
+stream = ExtResource("35_lxm6d")
+
+[node name="DashSfx" type="AudioStreamPlayer" parent="." unique_id=552388501]
+stream = ExtResource("36_m4lxg")
+
+[node name="HitSfx" type="AudioStreamPlayer" parent="." unique_id=1576237603]
+stream = ExtResource("37_m4lxg")

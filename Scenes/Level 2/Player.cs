@@ -47,6 +47,16 @@ public partial class Player : CharacterBody2D
 	private CanvasItem _sprite;
 	// -----------------------------------------------
 
+	// ---------------- SOUND EFFECTS ----------------
+	[ExportGroup("Sound Effects")]
+	[Export] public NodePath JumpSfxPath { get; set; } = "JumpSfx";
+	[Export] public NodePath DashSfxPath { get; set; } = "DashSfx";
+	[Export] public NodePath HitSfxPath { get; set; } = "HitSfx";
+	private Node _jumpSfx;
+	private Node _dashSfx;
+	private Node _hitSfx;
+	// -----------------------------------------------
+
 	// Helper Timers for Game-Feel (Coyote & Buffering)
 	[ExportGroup("Timers & Feels")]
 	[Export] public float CoyoteTime { get; set; } = 0.1f;
@@ -90,6 +100,11 @@ public partial class Player : CharacterBody2D
 
 		// Sprite used for the blink effect
 		_sprite = GetNodeOrNull<CanvasItem>("PlayerAnimation");
+
+		// Sound effect players (works with both AudioStreamPlayer and AudioStreamPlayer2D)
+		_jumpSfx = GetNodeOrNull(JumpSfxPath);
+		_dashSfx = GetNodeOrNull(DashSfxPath);
+		_hitSfx = GetNodeOrNull(HitSfxPath);
 
 		// Runs after every node is ready, so nothing can overwrite it
 		CallDeferred(nameof(SetupCamera));
@@ -203,7 +218,7 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		// Trigger Dash
+		// Trigger Dash (sound plays immediately on button press)
 		if (Input.IsActionJustPressed("dash") && _canDash && _dashCooldownTimer <= 0)
 		{
 			_canDash = false;
@@ -211,6 +226,7 @@ public partial class Player : CharacterBody2D
 			_dashCooldownTimer = DashCooldown;
 			_dashRefillTimer = DashRefillDelay;
 			_preDashVelocity = velocity;
+			_dashSfx?.Call("play");
 			return;
 		}
 
@@ -231,6 +247,8 @@ public partial class Player : CharacterBody2D
 				_jumpBufferTimer = 0.0f;
 				_coyoteTimer = 0.0f;
 				isJumpingThisFrame = true;
+
+				_jumpSfx?.Call("play");
 			}
 		}
 
@@ -296,6 +314,7 @@ public partial class Player : CharacterBody2D
 		}
 
 		_invincibleTimer = InvincibleTime;
+		_hitSfx?.Call("play");
 
 		// Lose one heart
 		Health--;

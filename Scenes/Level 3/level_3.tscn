@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bifccqcaaqomq" path="res://Scenes/Level 3/parallax_for_level_3.tscn" id="1_jbvcp"]
 [ext_resource type="Script" uid="uid://csiu53emc471v" path="res://Scenes/Level 3/Level3Manager.cs" id="1_q5lo3"]
+[ext_resource type="Texture2D" uid="uid://b6myjgj5mfvwv" path="res://Assets/Chat bubble/boss chat.png" id="2_c32pf"]
 [ext_resource type="Texture2D" uid="uid://dlyh0xragiwuq" path="res://Assets/TileMap/tile sheet.png" id="2_d3ayk"]
 [ext_resource type="PackedScene" uid="uid://c8hc0bm1dqdh5" path="res://Scenes/Level 2/player.tscn" id="3_b5ovp"]
 [ext_resource type="PackedScene" uid="uid://8l65cohy63rm" path="res://Scenes/Level 3/boss.tscn" id="4_d3ayk"]
@@ -16,6 +17,17 @@
 [ext_resource type="PackedScene" uid="uid://dkeprulycq76g" path="res://Scenes/Level 2/2_spikes.tscn" id="14_nnpfe"]
 [ext_resource type="PackedScene" uid="uid://cmad2aeqhkxml" path="res://Scenes/Level 2/spikebig.tscn" id="15_abqwo"]
 [ext_resource type="PackedScene" uid="uid://b7u8pmlr5kr8a" path="res://Scenes/Level 2/checkpoint.tscn" id="16_23nhl"]
+[ext_resource type="Script" uid="uid://cxdutwdkdwy70" path="res://DialogueSpeaker.cs" id="18_04rh2"]
+[ext_resource type="Script" uid="uid://dhpgpu84qulxb" path="res://Scenes/Level 3/SecondShardDialogue.cs" id="19_04rh2"]
+[ext_resource type="PackedScene" uid="uid://con85vqukgh4c" path="res://Scenes/Dialogue and Npc/NPC 1.tscn" id="20_wytfc"]
+[ext_resource type="Texture2D" uid="uid://bfode0oq8k8w3" path="res://Assets/Chat bubble/chat 3.png" id="21_e24i2"]
+[ext_resource type="Texture2D" uid="uid://d25eygyoitw4w" path="res://Sprites/NPC/NPC3-pic.png" id="22_wxia8"]
+
+[sub_resource type="Resource" id="Resource_u1w18"]
+script = ExtResource("18_04rh2")
+DisplayName = "Alpha"
+BoxTexture = ExtResource("2_c32pf")
+metadata/_custom_type_script = "uid://cxdutwdkdwy70"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d4wtr"]
 texture = ExtResource("2_d3ayk")
@@ -66,8 +78,28 @@ sources/3 = SubResource("TileSetAtlasSource_d4wtr")
 radius = 39.0
 height = 88.0
 
+[sub_resource type="Resource" id="Resource_ppsdh"]
+script = ExtResource("18_04rh2")
+DisplayName = "Alpha"
+BoxTexture = ExtResource("2_c32pf")
+metadata/_custom_type_script = "uid://cxdutwdkdwy70"
+
+[sub_resource type="Resource" id="Resource_ysq8c"]
+script = ExtResource("18_04rh2")
+DisplayName = "Zeron"
+BoxTexture = ExtResource("21_e24i2")
+metadata/_custom_type_script = "uid://cxdutwdkdwy70"
+
+[sub_resource type="Resource" id="Resource_wytfc"]
+script = ExtResource("18_04rh2")
+DisplayName = "Zeron"
+BoxTexture = ExtResource("21_e24i2")
+metadata/_custom_type_script = "uid://cxdutwdkdwy70"
+
 [node name="Level 3" type="Node2D" unique_id=833679576]
 script = ExtResource("1_q5lo3")
+BossSpeaker = SubResource("Resource_u1w18")
+IntroLines = PackedStringArray("You think you can just walk straight to the Core?", "me: Why are you chasing me?! I haven\'t even done anything!", "Because you\'re heading straight for what\'s left of System—and I\'m not letting you reach it.", "me: Then talk to me instead of trying to run me down!", "No time. Keep running if you want to stay in one piece.")
 
 [node name="Parallax for Level 3" parent="." unique_id=704412116 instance=ExtResource("1_jbvcp")]
 metadata/_edit_lock_ = true
@@ -80,7 +112,7 @@ tile_map_data = PackedByteArray("AAAOAAMAAwABAAAAAAARAAUAAwAAAAAAAAARAAYAAwAAAAE
 tile_set = SubResource("TileSet_e7uie")
 
 [node name="Player" parent="." unique_id=144759165 instance=ExtResource("3_b5ovp")]
-position = Vector2(83.42691, 332.84003)
+position = Vector2(94, 385)
 
 [node name="Boss" parent="." unique_id=1252366612 instance=ExtResource("4_d3ayk")]
 z_index = 2
@@ -267,16 +299,16 @@ position = Vector2(4898, 416)
 position = Vector2(5900, 215)
 
 [node name="Sawblade16" parent="." unique_id=1351368207 instance=ExtResource("13_nnpfe")]
-position = Vector2(5782, 164)
+position = Vector2(5785, 146)
 
 [node name="Sawblade17" parent="." unique_id=113125719 instance=ExtResource("13_nnpfe")]
-position = Vector2(6041, 166)
+position = Vector2(6041, 147)
 
 [node name="Falling Platform12" parent="." unique_id=553235844 instance=ExtResource("12_64tnd")]
 position = Vector2(6199, 216)
 
 [node name="Sawblade18" parent="." unique_id=1355703805 instance=ExtResource("13_nnpfe")]
-position = Vector2(6353, 170)
+position = Vector2(6350, 143)
 
 [node name="Falling Platform13" parent="." unique_id=872481215 instance=ExtResource("12_64tnd")]
 position = Vector2(6839, 276)
@@ -304,3 +336,20 @@ position = Vector2(7956, 449)
 
 [node name="Sawblade22" parent="." unique_id=698273353 instance=ExtResource("13_nnpfe")]
 position = Vector2(7853, 451)
+
+[node name="SecondShardDialogue" type="Node" parent="." unique_id=1396440542]
+script = ExtResource("19_04rh2")
+Speaker = SubResource("Resource_ppsdh")
+Lines = PackedStringArray("...You grabbed another one. I can feel the Core reacting to you already.", "me: Did that weaken you? You looked like you hesitated!", "Hesitated? No—you\'re just waking up things you don\'t understand.", "me: What do these fragments even do?!", "Every piece you take brings you closer to the truth—and closer to what happens at the Core.")
+
+[node name="NPC" parent="." unique_id=1437699354 instance=ExtResource("20_wytfc")]
+position = Vector2(1207, 302)
+Speaker = SubResource("Resource_ysq8c")
+Lines = PackedStringArray("Whoa—you made it past that thing? It tore right through here ahead of you.", "me: You saw it? Why is it chasing me?", "It\'s the Boss. It came barreling through before you even got close, locked onto you right away.", "me: I don\'t even know why it wants me.", "Neither do I, man. All I know is four Core Fragments are scattered along this route.", "Grab them while you\'re moving—they weaken it. Don\'t stop running.")
+SpriteTexture = ExtResource("22_wxia8")
+
+[node name="NPC2" parent="." unique_id=2083532769 instance=ExtResource("20_wytfc")]
+position = Vector2(6527, 303)
+Speaker = SubResource("Resource_wytfc")
+Lines = PackedStringArray("You\'re still alive?! That thing wrecked half the path behind you trying to catch up.", "me: It\'s not letting up at all!", "Of course it isn\'t—you\'re getting closer to the Core, and it\'s trying to shut this down before you reach it.", "me: What happens if I get all four fragments?", "I don\'t know the whole picture, just that every fragment changes how the Core reacts to you.", "Keep moving—you\'re almost there!")
+SpriteTexture = ExtResource("22_wxia8")

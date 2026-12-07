@@ -1,28 +1,54 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
 public partial class Level3Manager : Node
 {
+	[ExportGroup("Fragments")]
 	[Export] public int TotalShardsRequired { get; set; } = 4;
+
+	// The ShardIndex of your first shard (1 if your shards are numbered 1 to 4, 0 if 0 to 3)
+	[Export] public int FirstShardIndex { get; set; } = 1;
+
+	// Optional: change scene once all fragments are collected (off by default)
+	[Export] public bool ChangeSceneWhenAllCollected { get; set; } = false;
 	[Export] public string NextScenePath { get; set; } = "";
+
+	[ExportGroup("Boss Intro Dialogue")]
+	[Export] public DialogueSpeaker BossSpeaker { get; set; }
+	[Export] public string BossDisplayName { get; set; } = "";
+	[Export] public Texture2D BossBoxTexture { get; set; }
+	[Export] public string[] IntroLines { get; set; } = { };
+	[Export] public float IntroDelay { get; set; } = 0.5f;
+
+	// True = skips intro on retry; False = plays every time Level 3 loads
+	[Export] public bool SkipIntroOnRetry { get; set; } = true;
+
+	private static bool _introPlayed = false;
 
 	private readonly HashSet<int> _collectedShards = new();
 	private ShardHud _hud;
-	private bool _levelCompleted = false;
+	private bool _allCollected = false;
+
+	// Runs before the boss and shards are ready, so everything starts fresh on a retry
+	public override void _EnterTree()
+	{
+		ShardProgress.Reset();
+	}
 
 	public override void _Ready()
 	{
 		AddToGroup("LevelManager");
 		_hud = GetTree().GetFirstNodeInGroup("ShardHud") as ShardHud;
 		_hud?.ResetAll();
+
+		PlayIntro();
 	}
 
+	// Called by Shard.cs when the player touches a fragment
 	public void CollectShard(int shardIndex)
 	{
 		GD.Print($"Shard {shardIndex} touched. Total unique: {_collectedShards.Count}");
-
-		if (_levelCompleted)
-			return;
 
 		if (!_collectedShards.Add(shardIndex))
 			return;
@@ -30,11 +56,81 @@ public partial class Level3Manager : Node
 		_hud ??= GetTree().GetFirstNodeInGroup("ShardHud") as ShardHud;
 		_hud?.LightUpShard(shardIndex);
 
-		if (_collectedShards.Count >= TotalShardsRequired)
+		// Weakens the boss as Core Fragments are collected during the chase
+		ShardProgress.Collect(shardIndex - FirstShardIndex);
+
+		if (!_allCollected && _collectedShards.Count >= TotalShardsRequired)
 		{
-			_levelCompleted = true;
-			GD.Print("All shards collected! Exiting game...");
-			GetTree().Quit();
+			_allCollected = true;
+			GD.Print("All fragments collected!");
+
+			if (ChangeSceneWhenAllCollected && !string.IsNullOrEmpty(NextScenePath))
+			{
+				GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, NextScenePath);
+			}
 		}
 	}
+
+	private async void PlayIntro()
+	{
+		if (IntroLines == null || IntroLines.Length == 0) return;
+		if (SkipIntroOnRetry && _introPlayed) return;
+
+		await ToSignal(GetTree().CreateTimer(IntroDelay), SceneTreeTimer.SignalName.Timeout);
+
+		if (!IsInsideTree()) return;
+		if (SkipIntroOnRetry && _introPlayed) return;
+
+		DialogueBox dialogue = GetNodeOrNull<DialogueBox>("/root/Dialogue");
+		if (dialogue == null)
+		{
+			GD.PushError("Level3Manager: autoload 'Dialogue' not found.");
+			return;
+		}
+
+		if (dialogue.IsOpen) return;
+
+		if (BossSpeaker != null)
+		{
+			if (!string.IsNullOrWhiteSpace(BossDisplayName))
+				BossSpeaker.Set("DisplayName", BossDisplayName);
+
+			if (BossBoxTexture != null)
+				BossSpeaker.Set("BoxTexture", BossBoxTexture);
+		}
+
+		_introPlayed = true;
+		dialogue.Say(BossSpeaker, IntroLines);
+	}
+}
+
+public static class ShardProgress
+{
+	public const int Total = 4;
+	private static readonly bool[] _collected = new bool[Total];
+
+	public static event Action<int> ShardCollected;
+	public static event Action AllCollected;
+
+	public static int Count
+	{
+		get
+		{
+			int n = 0;
+			foreach (bool c in _collected) if (c) n++;
+			return n;
+		}
+	}
+
+	public static bool IsCollected(int id) => id >= 0 && id < Total && _collected[id];
+
+	public static void Collect(int id)
+	{
+		if (id < 0 || id >= Total || _collected[id]) return;
+		_collected[id] = true;
+		ShardCollected?.Invoke(id);
+		if (Count >= Total) AllCollected?.Invoke();
+	}
+
+	public static void Reset() => Array.Clear(_collected, 0, Total);
 }

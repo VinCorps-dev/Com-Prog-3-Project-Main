@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://con85vqukgh4c"]
+
+[ext_resource type="Script" uid="uid://dwx0twspip0u8" path="res://Npc.cs" id="1_y4otf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nq8uq"]
+size = Vector2(62, 46)
+
+[node name="NPC" type="Area2D" unique_id=1437699354]
+script = ExtResource("1_y4otf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1353560627]
+texture_filter = 1
+position = Vector2(1, -4)
+scale = Vector2(1.5898436, 1.390625)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1175037029]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_nq8uq")
+
+[node name="Prompt" type="Label" parent="." unique_id=1938324270]
+offset_left = -71.0
+offset_top = -49.0
+offset_right = 70.0
+offset_bottom = -26.0
+text = "Press E to Interact"

@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://c0pi3b1ng3dgx" path="res://Scenes/Level 2/Hazards/hazard_nodes.tscn" id="8_ie7hc"]
 [ext_resource type="PackedScene" uid="uid://hcxjrvb8t3m2" path="res://Scripts/parallax_for_level_2.tscn" id="9_520tn"]
 [ext_resource type="PackedScene" uid="uid://dkeprulycq76g" path="res://Scenes/Level 2/2_spikes.tscn" id="10_o2l0e"]
+[ext_resource type="PackedScene" uid="uid://con85vqukgh4c" path="res://Scenes/Dialogue and Npc/NPC 1.tscn" id="11_q72jt"]
+[ext_resource type="Texture2D" uid="uid://dwn4blprn0v61" path="res://Sprites/NPC/NPC2.png" id="12_akkmf"]
+[ext_resource type="Texture2D" uid="uid://ckmaisshwlpxb" path="res://Assets/Chat bubble/chat 2.png" id="12_awl78"]
+[ext_resource type="Script" uid="uid://cxdutwdkdwy70" path="res://DialogueSpeaker.cs" id="13_tyfnv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrinw"]
 texture = ExtResource("2_4givn")
@@ -185,11 +189,23 @@ texture = ExtResource("3_wrmwg")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_8ffim")
 
+[sub_resource type="Resource" id="Resource_awl78"]
+script = ExtResource("13_tyfnv")
+DisplayName = "Nyra"
+BoxTexture = ExtResource("12_awl78")
+metadata/_custom_type_script = "uid://cxdutwdkdwy70"
+
+[sub_resource type="Resource" id="Resource_mlb7i"]
+script = ExtResource("13_tyfnv")
+DisplayName = "Nyra"
+BoxTexture = ExtResource("12_awl78")
+metadata/_custom_type_script = "uid://cxdutwdkdwy70"
+
 [node name="Level 2" type="Node2D" unique_id=1531510012]
 
 [node name="player" parent="." unique_id=144759165 instance=ExtResource("1_hlre0")]
 z_index = 2
-position = Vector2(59.300354, 482.61725)
+position = Vector2(83.877716, 465.75015)
 
 [node name="CollisionShape2D" parent="player" index="0" unique_id=776602168]
 metadata/_edit_lock_ = true
@@ -200,7 +216,7 @@ metadata/_edit_lock_ = true
 [node name="Main Tiles" type="TileMapLayer" parent="." unique_id=907732324]
 z_index = 2
 texture_filter = 1
-tile_map_data = PackedByteArray("AAAAAAgAAwAAAAAAAAABAAgAAwABAAAAAAACAAgAAwACAAAAAAAFAAUAAwABAAAAAAAKAAQAAwABAAAAAAASAAAAAwADAAAAADARAAAAAwAEAAAAADAQAAAAAwAFAAAAADAVAAQAAwABAAAAAAAeAAIAAwAAAAAAAAAeAAMAAwAAAAEAAAAeAAQAAwAAAAIAAAAiAAMAAwAAAAAAAAAiAAQAAwAAAAEAAAAiAAUAAwAAAAIAAAAjAAMAAwACAAAAAAAjAAQAAwACAAEAAAAjAAUAAwACAAIAAAAoAAAAAwADAAIAADAoAAEAAwADAAEAADAoAAIAAwADAAAAADAnAAAAAwAEAAIAADAnAAEAAwAEAAEAADAnAAIAAwAEAAAAADAmAAAAAwAFAAIAADAmAAEAAwAFAAEAADAmAAIAAwAFAAAAADAtAAQAAwAAAAAAAAAuAAQAAwABAAAAAAAvAAQAAwACAAAAAAA2AAAAAwAAAAAAADA1AAAAAwABAAAAADA0AAAAAwACAAAAADA/AAQAAwACAAAAAAA+AAQAAwAAAAAAAABJAAUAAwAAAAAAAABJAAAAAwAFAAAAADBKAAAAAwAEAAAAADBLAAAAAwADAAAAADBLAAUAAwACAAAAAABKAAUAAwABAAAAAABNAAMAAwAAAAAAAABOAAMAAwACAAAAAABTAAIAAwADAAAAADBSAAIAAwAEAAAAADBRAAIAAwAFAAAAADBTAAAAAwADAAIAADBTAAEAAwADAAEAADBSAAAAAwAEAAIAADBSAAEAAwAEAAEAADBRAAAAAwAFAAIAADBRAAEAAwAFAAEAADBRAAYAAwAAAAAAAABRAAcAAwAAAAEAAABRAAgAAwAAAAIAAABSAAYAAwABAAAAAABSAAcAAwABAAEAAABSAAgAAwABAAIAAABTAAYAAwACAAAAAABTAAcAAwACAAEAAABTAAgAAwACAAIAAABVAAQAAwABAAAAAABaAAIAAwABAAAAAABgAAQAAwAAAAAAAABhAAQAAwACAAAAAABkAAAAAwAFAAAAADBlAAAAAwAEAAAAADBmAAAAAwADAAAAADBrAAIAAwAAAAAAAABsAAIAAwACAAAAAABvAAYAAwAAAAAAAABwAAYAAwACAAAAAABvAAEAAwAFAAAAADBvAAAAAwAFAAEAADBwAAEAAwAEAAAAADBwAAAAAwAEAAEAADBxAAEAAwADAAAAADBxAAAAAwADAAEAADB0AAUAAwAAAAAAAAB1AAUAAwACAAAAAACCAAYAAwAAAAEAAACCAAcAAwAAAAEAAACCAAgAAwAAAAIAAACDAAYAAwABAAEAAACDAAcAAwABAAEAAACDAAgAAwABAAIAAACEAAYAAwACAAEAAACEAAcAAwACAAEAAACEAAgAAwACAAIAAACCAAUAAwAAAAEAAACDAAUAAwABAAEAAACEAAUAAwACAAEAAACCAAQAAwAAAAAAAACDAAQAAwABAAAAAACEAAQAAwACAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAgAAwAAAAAAAAABAAgAAwABAAAAAAACAAgAAwACAAAAAAAFAAUAAwABAAAAAAAKAAQAAwABAAAAAAASAAAAAwADAAAAADARAAAAAwAEAAAAADAQAAAAAwAFAAAAADAVAAQAAwABAAAAAAAeAAIAAwAAAAAAAAAeAAMAAwAAAAEAAAAeAAQAAwAAAAIAAAAiAAMAAwAAAAAAAAAiAAQAAwAAAAEAAAAiAAUAAwAAAAIAAAAjAAMAAwACAAAAAAAjAAQAAwACAAEAAAAjAAUAAwACAAIAAAAoAAAAAwADAAIAADAoAAEAAwADAAEAADAoAAIAAwADAAAAADAnAAAAAwAEAAIAADAnAAEAAwAEAAEAADAnAAIAAwAEAAAAADAmAAAAAwAFAAIAADAmAAEAAwAFAAEAADAmAAIAAwAFAAAAADAtAAQAAwAAAAAAAAAuAAQAAwABAAAAAAAvAAQAAwACAAAAAAA2AAAAAwAAAAAAADA1AAAAAwABAAAAADA0AAAAAwACAAAAADA/AAQAAwACAAAAAAA+AAQAAwAAAAAAAABJAAUAAwAAAAAAAABJAAAAAwAFAAAAADBKAAAAAwAEAAAAADBLAAAAAwADAAAAADBLAAUAAwACAAAAAABKAAUAAwABAAAAAABNAAMAAwAAAAAAAABOAAMAAwACAAAAAABTAAIAAwADAAAAADBSAAIAAwAEAAAAADBRAAIAAwAFAAAAADBTAAAAAwADAAIAADBTAAEAAwADAAEAADBSAAAAAwAEAAIAADBSAAEAAwAEAAEAADBRAAAAAwAFAAIAADBRAAEAAwAFAAEAADBRAAYAAwAAAAAAAABRAAcAAwAAAAEAAABRAAgAAwAAAAIAAABSAAYAAwABAAAAAABSAAcAAwABAAEAAABSAAgAAwABAAIAAABTAAYAAwACAAAAAABTAAcAAwACAAEAAABTAAgAAwACAAIAAABVAAQAAwABAAAAAABaAAIAAwABAAAAAABgAAQAAwAAAAAAAABhAAQAAwACAAAAAABkAAAAAwAFAAAAADBlAAAAAwAEAAAAADBmAAAAAwADAAAAADBrAAIAAwAAAAAAAABsAAIAAwACAAAAAABvAAYAAwAAAAAAAABwAAYAAwACAAAAAABvAAEAAwAFAAAAADBvAAAAAwAFAAEAADBwAAEAAwAEAAAAADBwAAAAAwAEAAEAADBxAAEAAwADAAAAADBxAAAAAwADAAEAADB0AAUAAwAAAAAAAAB1AAUAAwACAAAAAACCAAYAAwAAAAEAAACCAAcAAwAAAAEAAACCAAgAAwAAAAIAAACDAAYAAwABAAEAAACDAAcAAwABAAEAAACDAAgAAwABAAIAAACEAAYAAwACAAEAAACEAAcAAwACAAEAAACEAAgAAwACAAIAAACCAAUAAwAAAAEAAACDAAUAAwABAAEAAACEAAUAAwACAAEAAACCAAQAAwAAAAAAAACDAAQAAwABAAAAAACEAAQAAwACAAAAAAAGAAUAAwACAAAAAAA=")
 tile_set = SubResource("TileSet_yep5f")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1500752295]
@@ -462,5 +478,17 @@ position = Vector2(8267, 232)
 
 [node name="Spikebig11" parent="." unique_id=516564009 instance=ExtResource("5_okuqo")]
 position = Vector2(7214, 374)
+
+[node name="NPC" parent="." unique_id=1437699354 instance=ExtResource("11_q72jt")]
+position = Vector2(370, 299)
+Speaker = SubResource("Resource_awl78")
+Lines = PackedStringArray("A visitor? Visitors are rare here.", "me: Who are you?", "I\'m Nyra. I keep the records of this place. It once held every memory System ever stored.", "me: What happened to them?", "The corruption scrambled them. I\'ve spent a long time piecing them back together.", "me: Did you find out where the corruption came from?", "I found something odd. The Core wasn\'t always unstable.", "It was perfectly balanced, until the day a piece of it went missing.", "me: A piece of the Core? Missing how?", "The record ends there. Something erased the rest", "The traps and moving platforms ahead are new, so watch your timing.")
+SpriteTexture = ExtResource("12_akkmf")
+
+[node name="NPC2" parent="." unique_id=382756922 instance=ExtResource("11_q72jt")]
+position = Vector2(8452, 232)
+Speaker = SubResource("Resource_mlb7i")
+Lines = PackedStringArray("You\'re still in one piece. Good.", "me: I keep seeing flashes of things I don\'t remember. Places, voices, a bright light.", "Tell me exactly what you see.", "me: A huge light splitting in two. One half stays, and the other is sent away.", "...Then my last record was right.", "me: What record?", "It said the Core broke into pieces when the disaster hit.", "Four of them scattered across its inner halls.", "me: And the corruption?", "It feeds on the Core\'s missing pieces. If they were returned, System might heal.", "me: Then I\'ll find them.", "Be careful. A corrupted Guardian waits at the entrance to the Core.", "It will chase you the moment you step inside. Don\'t stop moving.")
+SpriteTexture = ExtResource("12_akkmf")
 
 [editable path="player"]
