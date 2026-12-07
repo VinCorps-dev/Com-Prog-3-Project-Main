@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bgiq6atakfn1b"]
+
+[ext_resource type="Script" uid="uid://dr6462og3vnlk" path="res://Scenes/Menus/AudioManager.cs" id="1_ne8w8"]
+[ext_resource type="AudioStream" uid="uid://sokfqrt0yugd" path="res://Assets/Sounds/Jump.mp3" id="2_nm1bl"]
+[ext_resource type="AudioStream" uid="uid://dg45qwunacxbm" path="res://Assets/Sounds/Dash.mp3" id="3_46ek2"]
+[ext_resource type="AudioStream" uid="uid://b7okqtth63amp" path="res://Assets/Sounds/Hit.wav" id="4_uybir"]
+[ext_resource type="AudioStream" uid="uid://by7dog6oeh24h" path="res://Assets/Sounds/742717__artix0__dash-sound-effect.wav" id="5_pijnk"]
+
+[node name="AudioManager" type="Node" unique_id=285308308 node_paths=PackedStringArray("BgmPlayer")]
+script = ExtResource("1_ne8w8")
+BgmPlayer = NodePath("BgmPlayer")
+SfxPoolSize = 3
+PlayerJumpSfx = ExtResource("2_nm1bl")
+PlayerDashSfx = ExtResource("3_46ek2")
+PlayerHitSfx = ExtResource("4_uybir")
+BossDashSfx = ExtResource("5_pijnk")
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="." unique_id=769672702]
+bus = &"BGM"
+
+[node name="SfxPool" type="Node" parent="." unique_id=1136008599]

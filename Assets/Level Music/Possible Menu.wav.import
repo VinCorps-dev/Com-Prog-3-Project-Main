@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bn3c51wf2miui"
+path="res://.godot/imported/Possible Menu.wav-6940a29b38eada6c4b93b51536144ed8.sample"
+
+[deps]
+
+source_file="res://Assets/Level Music/Possible Menu.wav"
+dest_files=["res://.godot/imported/Possible Menu.wav-6940a29b38eada6c4b93b51536144ed8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

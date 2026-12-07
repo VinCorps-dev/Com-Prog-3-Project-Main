@@ -14,9 +14,15 @@ config/name="ComProg 3 Project Main"
 run/main_scene="uid://d30wnkdlfoomk"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
+[audio]
+
+buses/default_bus_layout="uid://b0w013g3mai8d"
+
 [autoload]
 
 Dialogue="*uid://dwq2asniw1k80"
+MusicManager="uid://d4da527uap68l"
+AudioManager="*uid://bgiq6atakfn1b"
 
 [display]
 

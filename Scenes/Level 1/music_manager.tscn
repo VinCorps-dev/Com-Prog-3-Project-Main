@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d4da527uap68l"]
+
+[ext_resource type="Script" uid="uid://c3075ldvqxh2u" path="res://Scenes/Level 1/MusicManager.cs" id="1_v88aa"]
+
+[node name="MusicManager" type="Node" unique_id=524218437]
+script = ExtResource("1_v88aa")
+MusicVolumeDb = -4.0
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2058761224]

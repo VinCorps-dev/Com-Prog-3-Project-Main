@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://daxpqykuw1tpb"]
+
+[ext_resource type="Script" uid="uid://ivbabbydbb6r" path="res://Scenes/Menus/Pauseforlevels.cs" id="1_2r8um"]
+[ext_resource type="Texture2D" uid="uid://dd81gd5eetpdb" path="res://Assets/Menu Ui/Settings a/pause_pressed.png" id="2_v1yxw"]
+
+[node name="Pauseforlevels" type="Button" unique_id=529502279]
+process_mode = 3
+anchors_preset = -1
+anchor_left = -0.032
+anchor_top = -0.041
+anchor_right = 0.029000001
+anchor_bottom = 0.033
+offset_left = -0.27999878
+offset_top = -11.859999
+offset_right = 0.15999985
+offset_bottom = 8.18
+script = ExtResource("1_2r8um")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1673363607]
+texture_filter = 1
+position = Vector2(30, 29)
+texture = ExtResource("2_v1yxw")

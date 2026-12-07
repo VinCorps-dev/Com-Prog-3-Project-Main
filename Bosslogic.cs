@@ -18,6 +18,9 @@ public partial class Bosslogic : CharacterBody2D
 	[Export] public string IdleAnim { get; set; } = "idle";
 	[Export] public string DashAnim { get; set; } = "dash";
 
+	[ExportGroup("Sound Effects")]
+	[Export] public NodePath DashSfxPath { get; set; } = "DashSfx";
+
 	[ExportGroup("Startup & Alternating Edge Follow")]
 	[Export] public float StartupDelay { get; set; } = 0.75f;
 	[Export] public float FollowDuration { get; set; } = 2.0f;
@@ -37,9 +40,10 @@ public partial class Bosslogic : CharacterBody2D
 
 	private Node2D _player;
 	private AnimatedSprite2D _anim;
+	private Node _dashSfx;
 	private State _state = State.Startup;
 	private float _timer = 0.0f;
-	private float _sideSign = -1.0f; // -1 = left edge (dashes right), +1 = right edge (dashes left)
+	private float _sideSign = -1.0f;
 	private float _dashSign = 1.0f;
 	private Vector2 _startPos;
 
@@ -50,6 +54,7 @@ public partial class Bosslogic : CharacterBody2D
 		_sideSign = StartOnLeftEdge ? -1.0f : 1.0f;
 		_anim = GetNodeOrNull<AnimatedSprite2D>(AnimPath);
 		_player = GetNodeOrNull<Node2D>(PlayerPath);
+		_dashSfx = GetNodeOrNull(DashSfxPath);
 
 		if (_anim != null)
 		{
@@ -57,6 +62,52 @@ public partial class Bosslogic : CharacterBody2D
 		}
 
 		EnterState(State.Startup);
+		CallDeferred(nameof(RestoreSavedBossStateIfReturning));
+	}
+
+	public void SaveStateToNavigation()
+	{
+		NavigationContext.SaveBossState(
+			(int)_state,
+			_timer,
+			_sideSign,
+			_dashSign,
+			GlobalPosition,
+			Visible);
+		GD.Print($"[BOSS SAVED] State={_state}, Timer={_timer}, Pos={GlobalPosition}, Visible={Visible}");
+	}
+
+	private void RestoreSavedBossStateIfReturning()
+	{
+		if (!NavigationContext.HasSavedBossState)
+		{
+			GD.Print("[BOSS RESTORE] No saved boss state.");
+			return;
+		}
+
+		State restoredState = (State)NavigationContext.SavedBossState;
+		float restoredTimer = NavigationContext.SavedBossTimer;
+		float restoredSideSign = NavigationContext.SavedBossSideSign;
+		float restoredDashSign = NavigationContext.SavedBossDashSign;
+		Vector2 restoredPos = NavigationContext.SavedBossPosition;
+		bool restoredVisible = NavigationContext.SavedBossVisible;
+
+		NavigationContext.ClearBossState();
+
+		_sideSign = restoredSideSign;
+		_dashSign = restoredDashSign;
+		GlobalPosition = restoredPos;
+
+		EnterState(restoredState, preserveTimer: true);
+		_timer = restoredTimer;
+		Visible = restoredVisible;
+
+		if (restoredState == State.Dash)
+			FaceDirection(_dashSign);
+		else
+			FaceDirection(-_sideSign);
+
+		GD.Print($"[BOSS RESTORED] State={_state}, Timer={_timer}, Pos={GlobalPosition}, Visible={Visible}");
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -78,6 +129,11 @@ public partial class Bosslogic : CharacterBody2D
 				_anim.AnimationFinished -= OnAnimationFinished;
 				_anim.AnimationFinished += OnAnimationFinished;
 			}
+		}
+
+		if (_dashSfx == null)
+		{
+			_dashSfx = GetNodeOrNull(DashSfxPath);
 		}
 
 		switch (_state)
@@ -238,37 +294,38 @@ public partial class Bosslogic : CharacterBody2D
 		return new Vector2(centerX - halfWidth, centerX + halfWidth);
 	}
 
-	private void EnterState(State next)
+	private void EnterState(State next, bool preserveTimer = false)
 	{
 		_state = next;
 		switch (next)
 		{
 			case State.Startup:
-				_timer = StartupDelay;
+				if (!preserveTimer) _timer = StartupDelay;
 				Visible = false;
 				PlayAnim(IdleAnim, loop: true);
 				break;
 
 			case State.Follow:
-				_timer = FollowDuration;
+				if (!preserveTimer) _timer = FollowDuration;
 				Visible = true;
 				PlayAnim(IdleAnim, loop: true);
 				break;
 
 			case State.Telegraph:
-				_timer = TelegraphDuration;
+				if (!preserveTimer) _timer = TelegraphDuration;
 				Visible = true;
 				PlayAnim(IdleAnim, loop: true);
 				break;
 
 			case State.Dash:
-				_dashSign = -_sideSign;
+				if (!preserveTimer) _dashSign = -_sideSign;
 				Visible = true;
 				PlayAnim(DashAnim, loop: false);
+				if (!preserveTimer) _dashSfx?.Call("play");
 				break;
 
 			case State.Vanish:
-				_timer = VanishDuration;
+				if (!preserveTimer) _timer = VanishDuration;
 				Visible = false;
 				break;
 
@@ -293,6 +350,7 @@ public partial class Bosslogic : CharacterBody2D
 
 	public void ResetEncounter()
 	{
+		NavigationContext.ClearBossState();
 		GlobalPosition = _startPos;
 		_sideSign = StartOnLeftEdge ? -1.0f : 1.0f;
 		_dashSign = -_sideSign;

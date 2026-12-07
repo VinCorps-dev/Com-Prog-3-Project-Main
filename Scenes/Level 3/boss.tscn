@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cflw43txr0rye" path="res://Sprites/Boss/Idle/idle2.png" id="8_jp2v4"]
 [ext_resource type="Texture2D" uid="uid://cdbginvd8va0h" path="res://Sprites/Boss/Idle/idle3.png" id="9_y1j6k"]
 [ext_resource type="Texture2D" uid="uid://diiwag4g7mgel" path="res://Sprites/Boss/Idle/idle4.png" id="10_k7woy"]
+[ext_resource type="AudioStream" uid="uid://by7dog6oeh24h" path="res://Assets/Sounds/742717__artix0__dash-sound-effect.wav" id="11_fwbkm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4c1id"]
 animations = [{
@@ -66,3 +67,7 @@ animation = &"dash"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858573363]
 position = Vector2(5, -2.5)
 shape = SubResource("RectangleShape2D_u1w18")
+
+[node name="DashSfx" type="AudioStreamPlayer2D" parent="." unique_id=989615661]
+stream = ExtResource("11_fwbkm")
+bus = &"SFX"

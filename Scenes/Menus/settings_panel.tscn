@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://l2a7bwieanu1"]
+
+[ext_resource type="Script" uid="uid://cgejkwl0dbf8s" path="res://Scenes/Menus/SettingsPanel.cs" id="1_7irxb"]
+[ext_resource type="Texture2D" uid="uid://dgrshsmgsy0dy" path="res://Assets/Menu Ui/Settings a/settings_panel.png" id="1_tymcr"]
+
+[node name="SettingsPanel" type="Control" unique_id=414242787 node_paths=PackedStringArray("BgmSlider", "SfxSlider")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_7irxb")
+BgmSlider = NodePath("BgmSlider")
+SfxSlider = NodePath("SfxSlider")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1681776816]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_tymcr")
+
+[node name="BgmSlider" type="HSlider" parent="." unique_id=955504567]
+texture_filter = 1
+layout_mode = 0
+offset_left = 151.0
+offset_top = 16.0
+offset_right = 309.0
+offset_bottom = 239.0
+max_value = 1.0
+step = 0.1
+value = 0.5
+
+[node name="SfxSlider" type="HSlider" parent="." unique_id=1772380442]
+texture_filter = 1
+layout_mode = 0
+offset_left = 151.0
+offset_top = 209.0
+offset_right = 311.84534
+offset_bottom = 225.0
+max_value = 1.0
+step = 0.1
+value = 0.5

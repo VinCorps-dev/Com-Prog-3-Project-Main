@@ -241,9 +241,12 @@ stretch_mode = 5
 
 [node name="JumpSfx" type="AudioStreamPlayer" parent="." unique_id=741182881]
 stream = ExtResource("35_lxm6d")
+bus = &"SFX"
 
 [node name="DashSfx" type="AudioStreamPlayer" parent="." unique_id=552388501]
 stream = ExtResource("36_m4lxg")
+bus = &"SFX"
 
 [node name="HitSfx" type="AudioStreamPlayer" parent="." unique_id=1576237603]
 stream = ExtResource("37_m4lxg")
+bus = &"SFX"

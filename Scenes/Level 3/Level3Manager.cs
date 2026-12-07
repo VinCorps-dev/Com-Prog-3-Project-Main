@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 public partial class Level3Manager : Node
@@ -30,10 +31,12 @@ public partial class Level3Manager : Node
 	private ShardHud _hud;
 	private bool _allCollected = false;
 
-	// Runs before the boss and shards are ready, so everything starts fresh on a retry
 	public override void _EnterTree()
 	{
-		ShardProgress.Reset();
+		if (!NavigationContext.HasSavedShards)
+		{
+			ShardProgress.Reset();
+		}
 	}
 
 	public override void _Ready()
@@ -42,7 +45,51 @@ public partial class Level3Manager : Node
 		_hud = GetTree().GetFirstNodeInGroup("ShardHud") as ShardHud;
 		_hud?.ResetAll();
 
+		if (NavigationContext.HasSavedShards)
+		{
+			RestoreSavedShards();
+			CallDeferred(nameof(ClearSavedShardsAfterSpawnCheck));
+		}
+
 		PlayIntro();
+	}
+
+	public bool IsShardAlreadyCollected(int shardIndex)
+	{
+		if (_collectedShards.Contains(shardIndex))
+			return true;
+
+		if (NavigationContext.HasSavedShards && NavigationContext.SavedShardIndices != null)
+		{
+			return NavigationContext.SavedShardIndices.Contains(shardIndex);
+		}
+
+		return false;
+	}
+
+	public void SaveShardsToNavigation()
+	{
+		NavigationContext.SaveShardsState(
+			_collectedShards.ToArray(),
+			ShardProgress.ExportArray());
+	}
+
+	private void RestoreSavedShards()
+	{
+		_collectedShards.Clear();
+		foreach (int idx in NavigationContext.SavedShardIndices)
+		{
+			_collectedShards.Add(idx);
+			_hud?.LightUpShard(idx);
+		}
+
+		ShardProgress.ImportArray(NavigationContext.SavedShardProgressArray);
+		_allCollected = _collectedShards.Count >= TotalShardsRequired;
+	}
+
+	private void ClearSavedShardsAfterSpawnCheck()
+	{
+		NavigationContext.ClearShardsState();
 	}
 
 	// Called by Shard.cs when the player touches a fragment
@@ -73,6 +120,7 @@ public partial class Level3Manager : Node
 
 	private async void PlayIntro()
 	{
+		if (NavigationContext.HasSavedBossState) return;
 		if (IntroLines == null || IntroLines.Length == 0) return;
 		if (SkipIntroOnRetry && _introPlayed) return;
 
@@ -133,4 +181,19 @@ public static class ShardProgress
 	}
 
 	public static void Reset() => Array.Clear(_collected, 0, Total);
+
+	public static bool[] ExportArray()
+	{
+		bool[] copy = new bool[Total];
+		Array.Copy(_collected, copy, Total);
+		return copy;
+	}
+
+	public static void ImportArray(bool[] source)
+	{
+		Reset();
+		if (source == null) return;
+		int len = Math.Min(Total, source.Length);
+		Array.Copy(source, _collected, len);
+	}
 }

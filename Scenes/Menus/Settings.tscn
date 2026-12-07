@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b8duqxsy1dqdg"]
+
+[ext_resource type="Script" uid="uid://dvuh6b4u6sgxv" path="res://Scenes/UnderconstrucScene.cs" id="1_w1nw0"]
+[ext_resource type="Texture2D" uid="uid://ddlynrkehum6h" path="res://Assets/Menu Ui/back.png" id="2_mjqtt"]
+[ext_resource type="PackedScene" uid="uid://dj3vnu8twaku2" path="res://Scenes/Menus/main_menu_parallax.tscn" id="3_ppjuv"]
+[ext_resource type="PackedScene" uid="uid://l2a7bwieanu1" path="res://Scenes/Menus/settings_panel.tscn" id="4_ipgag"]
+
+[node name="Settings" type="Node2D" unique_id=1146931485]
+
+[node name="Control" type="Control" parent="." unique_id=1429618228]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_w1nw0")
+
+[node name="Back" type="Button" parent="Control" unique_id=1198789744]
+z_index = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 25.0
+offset_right = 503.22327
+offset_bottom = 201.48216
+scale = Vector2(0.30674636, 0.3739755)
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Back" unique_id=235758945]
+position = Vector2(243.75455, 90.77688)
+scale = Vector2(0.55287796, 0.5522841)
+texture = ExtResource("2_mjqtt")
+
+[node name="Main Menu Parallax" parent="." unique_id=2134619939 instance=ExtResource("3_ppjuv")]
+position = Vector2(0, -3)
+
+[node name="SettingsPanel" parent="." unique_id=414242787 instance=ExtResource("4_ipgag")]
+offset_left = 296.0
+offset_top = 94.0
+offset_right = 296.0
+offset_bottom = 94.0

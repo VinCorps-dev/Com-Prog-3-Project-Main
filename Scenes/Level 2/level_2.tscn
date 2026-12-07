@@ -14,6 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://dwn4blprn0v61" path="res://Sprites/NPC/NPC2.png" id="12_akkmf"]
 [ext_resource type="Texture2D" uid="uid://ckmaisshwlpxb" path="res://Assets/Chat bubble/chat 2.png" id="12_awl78"]
 [ext_resource type="Script" uid="uid://cxdutwdkdwy70" path="res://DialogueSpeaker.cs" id="13_tyfnv"]
+[ext_resource type="Script" uid="uid://doentx3fmkmpp" path="res://Scenes/Level 1/LevelMusic.cs" id="15_mlb7i"]
+[ext_resource type="AudioStream" uid="uid://ccsvqo46pjv3l" path="res://Assets/Level Music/kf013301-combined-force.wav" id="16_mlb7i"]
+[ext_resource type="PackedScene" uid="uid://daxpqykuw1tpb" path="res://Scenes/Menus/pauseforlevels.tscn" id="17_f0v0c"]
+[ext_resource type="PackedScene" uid="uid://d2u8bhmy3r6to" path="res://Scenes/Menus/pause_menu.tscn" id="18_oh684"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrinw"]
 texture = ExtResource("2_4givn")
@@ -490,5 +494,20 @@ position = Vector2(8452, 232)
 Speaker = SubResource("Resource_mlb7i")
 Lines = PackedStringArray("You\'re still in one piece. Good.", "me: I keep seeing flashes of things I don\'t remember. Places, voices, a bright light.", "Tell me exactly what you see.", "me: A huge light splitting in two. One half stays, and the other is sent away.", "...Then my last record was right.", "me: What record?", "It said the Core broke into pieces when the disaster hit.", "Four of them scattered across its inner halls.", "me: And the corruption?", "It feeds on the Core\'s missing pieces. If they were returned, System might heal.", "me: Then I\'ll find them.", "Be careful. A corrupted Guardian waits at the entrance to the Core.", "It will chase you the moment you step inside. Don\'t stop moving.")
 SpriteTexture = ExtResource("12_akkmf")
+
+[node name="LevelMusic" type="Node" parent="." unique_id=1492555857]
+script = ExtResource("15_mlb7i")
+LevelTrack = ExtResource("16_mlb7i")
+
+[node name="Pause Menu" parent="." unique_id=2012101457 instance=ExtResource("18_oh684")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=110514935]
+
+[node name="Pauseforlevels" parent="CanvasLayer" unique_id=529502279 node_paths=PackedStringArray("PauseMenuNode") instance=ExtResource("17_f0v0c")]
+offset_left = 916.72
+offset_top = 38.14
+offset_right = 976.72
+offset_bottom = 97.14001
+PauseMenuNode = NodePath("../../Pause Menu")
 
 [editable path="player"]

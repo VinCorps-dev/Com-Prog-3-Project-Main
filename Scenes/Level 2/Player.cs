@@ -67,7 +67,7 @@ public partial class Player : CharacterBody2D
 
 	// Jump & Dash configuration
 	[ExportGroup("Dash Settings")]
-	[Export] public int MaxJumps { get; set; } = 1;
+	[Export] public int MaxJumps { get; set; } = 2;
 	private int _jumpsRemaining;
 
 	[Export] public float DashSpeed { get; set; } = 520.0f;
@@ -95,8 +95,9 @@ public partial class Player : CharacterBody2D
 		// Set initial respawn point to wherever the player is placed in the scene
 		RespawnPosition = GlobalPosition;
 
-		// Start with full health
+		// Start with full health and full jumps
 		Health = MaxHealth;
+		_jumpsRemaining = MaxJumps;
 
 		// Sprite used for the blink effect
 		_sprite = GetNodeOrNull<CanvasItem>("PlayerAnimation");
@@ -108,6 +109,42 @@ public partial class Player : CharacterBody2D
 
 		// Runs after every node is ready, so nothing can overwrite it
 		CallDeferred(nameof(SetupCamera));
+		CallDeferred(nameof(RestoreSavedStateIfReturning));
+	}
+
+	private void RestoreSavedStateIfReturning()
+	{
+		bool hasSavedPos = NavigationContext.SavedPlayerPosition.HasValue;
+		bool hasSavedHearts = NavigationContext.SavedHearts.HasValue;
+
+		GD.Print($"[RESTORE CHECK] hasPos={hasSavedPos}, pos={NavigationContext.SavedPlayerPosition}, hasHearts={hasSavedHearts}, hearts={NavigationContext.SavedHearts}");
+
+		if (!hasSavedPos && !hasSavedHearts)
+			return;
+
+		if (hasSavedPos)
+		{
+			Vector2 savedPos = NavigationContext.SavedPlayerPosition.Value;
+			GlobalPosition = savedPos;
+			RespawnPosition = savedPos;
+			Velocity = Vector2.Zero;
+
+			Camera2D cam = FindChild("Camera2D", true, false) as Camera2D ?? GetViewport().GetCamera2D();
+			if (cam != null)
+			{
+				cam.GlobalPosition = savedPos;
+				cam.ResetSmoothing();
+			}
+		}
+
+		if (hasSavedHearts)
+		{
+			Health = Mathf.Clamp(NavigationContext.SavedHearts.Value, 1, MaxHealth);
+			EmitSignal(SignalName.HealthChanged, Health, MaxHealth);
+		}
+
+		NavigationContext.ClearSavedState();
+		GD.Print($"[RESTORED] GlobalPosition={GlobalPosition}, Health={Health}");
 	}
 
 	private void SetupCamera()
@@ -235,13 +272,19 @@ public partial class Player : CharacterBody2D
 
 		if (_jumpBufferTimer > 0)
 		{
-			if (_coyoteTimer > 0 || _jumpsRemaining > 0)
+			bool usedCoyote = !IsOnFloor() && _coyoteTimer > 0;
+
+			if (usedCoyote || _jumpsRemaining > 0)
 			{
 				velocity = new Vector2(direction * JumpSpeedHorizontal, JumpVelocity);
 
-				if (!IsOnFloor())
+				if (IsOnFloor())
 				{
-					_jumpsRemaining--;
+					_jumpsRemaining = Math.Max(0, MaxJumps - 1);
+				}
+				else
+				{
+					_jumpsRemaining = Math.Max(0, _jumpsRemaining - 1);
 				}
 
 				_jumpBufferTimer = 0.0f;
@@ -338,6 +381,7 @@ public partial class Player : CharacterBody2D
 		_isDashing = false;
 		_freezeTimer = 0.0f;
 		_canDash = true;
+		_jumpsRemaining = MaxJumps;
 
 		GlobalPosition = RespawnPosition;
 	}
@@ -366,23 +410,35 @@ public partial class Player : CharacterBody2D
 
 	private void BeginDash()
 	{
+		float facing = (Mathf.IsFinite(_lastFacingDirection) && Mathf.Abs(_lastFacingDirection) > 0.001f)
+			? Mathf.Sign(_lastFacingDirection)
+			: 1.0f;
+		_lastFacingDirection = facing;
+
+		Vector2 fallback = new Vector2(facing, 0.0f);
 		Vector2 dashInput = GetDashInput();
 
-		if (dashInput == Vector2.Zero)
+		if (dashInput == Vector2.Zero || !dashInput.IsFinite())
 		{
-			dashInput = new Vector2(_lastFacingDirection, 0);
+			_dashDirection = fallback;
 		}
 		else
 		{
-			dashInput = SnapTo8Directions(dashInput);
+			_dashDirection = SnapTo8Directions(dashInput, fallback);
 		}
 
-		_dashDirection = dashInput.Normalized();
+		if (!_dashDirection.IsFinite() || _dashDirection.LengthSquared() < 0.0001f)
+		{
+			_dashDirection = fallback;
+		}
+
 		_isDashing = true;
 		_dashTimer = DashDuration;
 
 		float activeDashSpeed = DashSpeed;
-		if (_dashDirection.Y == 0 && Mathf.Sign(_preDashVelocity.X) == Mathf.Sign(_dashDirection.X))
+		if (Mathf.Abs(_dashDirection.Y) < 0.0001f &&
+			Mathf.Abs(_preDashVelocity.X) > 0.001f &&
+			Mathf.Sign(_preDashVelocity.X) == Mathf.Sign(_dashDirection.X))
 		{
 			activeDashSpeed = Mathf.Max(DashSpeed, Mathf.Abs(_preDashVelocity.X));
 		}
@@ -399,14 +455,24 @@ public partial class Player : CharacterBody2D
 		if (InputMap.HasAction("down") && Input.IsActionPressed("down")) y += 1.0f;
 
 		Vector2 input = new Vector2(x, y);
-		if (input.Length() < 0.2f) return Vector2.Zero;
+		if (!input.IsFinite() || input.LengthSquared() < 0.04f)
+			return Vector2.Zero;
+
 		return input;
 	}
 
-	private static Vector2 SnapTo8Directions(Vector2 input)
+	private static Vector2 SnapTo8Directions(Vector2 input, Vector2 fallback)
 	{
+		if (!input.IsFinite() || input.LengthSquared() < 0.0001f)
+			return fallback;
+
+		float angle = input.Angle();
+		if (!Mathf.IsFinite(angle))
+			return fallback;
+
 		float step = Mathf.Pi / 4.0f;
-		float snappedAngle = Mathf.Round(input.Angle() / step) * step;
-		return Vector2.FromAngle(snappedAngle);
+		float snappedAngle = Mathf.Round(angle / step) * step;
+		Vector2 dir = Vector2.FromAngle(snappedAngle);
+		return dir.IsFinite() ? dir : fallback;
 	}
 }

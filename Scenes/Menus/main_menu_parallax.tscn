@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dj3vnu8twaku2"]
+
+[ext_resource type="Texture2D" uid="uid://by2l5egk6oqoa" path="res://Assets/Background/Main Menu Parallax/title screen/bg_sky_core.png" id="1_72muk"]
+[ext_resource type="Texture2D" uid="uid://c1o3qm0lvho28" path="res://Assets/Background/Main Menu Parallax/title screen/bg_far_skyline.png" id="2_tk52d"]
+[ext_resource type="Texture2D" uid="uid://dosd87wq4hbl8" path="res://Assets/Background/Main Menu Parallax/title screen/bg_mid_towers.png" id="3_rwmbr"]
+[ext_resource type="Texture2D" uid="uid://di4sovrn4ja2d" path="res://Assets/Background/Main Menu Parallax/title screen/bg_grid_floor.png" id="4_0jph1"]
+[ext_resource type="Texture2D" uid="uid://bvtdwk1u5115l" path="res://Assets/Background/Main Menu Parallax/title screen/bg_foreground.png" id="5_38wox"]
+
+[node name="Main Menu Parallax" type="Node2D" unique_id=2134619939]
+
+[node name="SkyCoreParallax" type="Parallax2D" parent="." unique_id=1912956386]
+z_index = -5
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(960, 0)
+autoscroll = Vector2(4, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="SkyCoreParallax" unique_id=565493519]
+texture_filter = 1
+position = Vector2(480, 274)
+texture = ExtResource("1_72muk")
+
+[node name="FarSkylineParallax" type="Parallax2D" parent="." unique_id=1162416435]
+z_index = -2
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(960, 0)
+autoscroll = Vector2(9, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="FarSkylineParallax" unique_id=1940032239]
+z_index = -2
+texture_filter = 1
+position = Vector2(478, 272)
+texture = ExtResource("2_tk52d")
+
+[node name="MidTowersParallax" type="Parallax2D" parent="." unique_id=1485364701]
+z_index = -3
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(960, 0)
+autoscroll = Vector2(13, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="MidTowersParallax" unique_id=83072955]
+texture_filter = 1
+position = Vector2(479, 271)
+texture = ExtResource("3_rwmbr")
+
+[node name="GridFloorParallax" type="Parallax2D" parent="." unique_id=257564453]
+z_index = -2
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(960, 0)
+autoscroll = Vector2(25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="GridFloorParallax" unique_id=799740012]
+texture_filter = 1
+position = Vector2(480, 270)
+texture = ExtResource("4_0jph1")
+
+[node name="ForegroundParallax" type="Parallax2D" parent="." unique_id=1217241526]
+z_index = -1
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(960, 0)
+autoscroll = Vector2(35, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ForegroundParallax" unique_id=450948280]
+texture_filter = 1
+position = Vector2(480, 270)
+texture = ExtResource("5_38wox")

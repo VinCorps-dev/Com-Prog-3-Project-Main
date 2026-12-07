@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://d2u8bhmy3r6to"]
+
+[ext_resource type="Script" uid="uid://dyprt3omavcjl" path="res://Scenes/Menus/PauseMenu.cs" id="1_pw12o"]
+[ext_resource type="Texture2D" uid="uid://bdr5o7755nfoa" path="res://Assets/Menu Ui/Settings a/settings_panel_empty.png" id="1_yeo1y"]
+[ext_resource type="Texture2D" uid="uid://dgxrvrjl35o5h" path="res://Assets/Menu Ui/start.png" id="2_pw12o"]
+[ext_resource type="Texture2D" uid="uid://cd00khciolqy2" path="res://Assets/Menu Ui/settings.png" id="3_7smr3"]
+[ext_resource type="Texture2D" uid="uid://ddlynrkehum6h" path="res://Assets/Menu Ui/back.png" id="4_nwnlq"]
+
+[node name="Pause Menu" type="CanvasLayer" unique_id=2012101457]
+process_mode = 3
+layer = 20
+script = ExtResource("1_pw12o")
+
+[node name="Control" type="Control" parent="." unique_id=1448950581]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1110342335]
+texture = ExtResource("1_yeo1y")
+
+[node name="Start" type="Button" parent="Control" unique_id=1319598489]
+layout_mode = 0
+offset_left = -91.0
+offset_top = -149.0
+offset_right = 96.0
+offset_bottom = -75.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Start" unique_id=802292815]
+position = Vector2(93.74999, 39)
+scale = Vector2(0.23888889, 0.28091872)
+texture = ExtResource("2_pw12o")
+
+[node name="Settings" type="Button" parent="Control" unique_id=862697102]
+layout_mode = 0
+offset_left = -89.0
+offset_top = -42.0
+offset_right = 99.0
+offset_bottom = 17.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Settings" unique_id=2146609267]
+position = Vector2(92.499985, 28)
+scale = Vector2(0.22500002, 0.2842466)
+texture = ExtResource("3_7smr3")
+
+[node name="Back" type="Button" parent="Control" unique_id=1407669320]
+layout_mode = 0
+offset_left = -86.0
+offset_top = 43.0
+offset_right = 92.0
+offset_bottom = 114.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Back" unique_id=580935125]
+texture_filter = 1
+position = Vector2(88.99999, 38.999992)
+scale = Vector2(0.22738099, 0.27276635)
+texture = ExtResource("4_nwnlq")

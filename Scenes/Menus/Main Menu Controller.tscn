@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://mnneigt5n6s1"]
+
+[ext_resource type="Script" uid="uid://bgbdx6cmg3fwa" path="res://Scripts/Main Menu Scripts/MainMenuController.cs" id="1_pxukf"]
+[ext_resource type="Texture2D" uid="uid://dgxrvrjl35o5h" path="res://Assets/Menu Ui/start.png" id="2_hd3ar"]
+[ext_resource type="Texture2D" uid="uid://cd00khciolqy2" path="res://Assets/Menu Ui/settings.png" id="4_1om4l"]
+[ext_resource type="Texture2D" uid="uid://wnnvwanuyquh" path="res://Assets/Menu Ui/quit.png" id="5_i7osf"]
+[ext_resource type="FontFile" uid="uid://dqt6c6cdhn8ef" path="res://Assets/Font/Pixel Game.otf" id="6_8gha4"]
+[ext_resource type="Script" uid="uid://doentx3fmkmpp" path="res://Scenes/Level 1/LevelMusic.cs" id="7_7ij4s"]
+[ext_resource type="AudioStream" uid="uid://bn3c51wf2miui" path="res://Assets/Level Music/Possible Menu.wav" id="8_2cnpa"]
+[ext_resource type="PackedScene" uid="uid://dj3vnu8twaku2" path="res://Scenes/Menus/main_menu_parallax.tscn" id="9_fsu4l"]
+
+[node name="Main Menu" type="Node2D" unique_id=688095912]
+
+[node name="Button Controller" type="Control" parent="." unique_id=14172361]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_pxukf")
+
+[node name="Start" type="Button" parent="Button Controller" unique_id=726443682]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 205.0
+offset_right = 574.0
+offset_bottom = 288.0
+text = "START
+"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Controller/Start" unique_id=695467097]
+position = Vector2(98.875015, 41.437496)
+scale = Vector2(0.24475306, 0.29372787)
+texture = ExtResource("2_hd3ar")
+
+[node name="Settings" type="Button" parent="Button Controller" unique_id=1041460588]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 304.0
+offset_right = 573.0
+offset_bottom = 391.0
+text = "OPTIONS
+
+"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Controller/Settings" unique_id=1424633495]
+position = Vector2(100.25001, 42.74999)
+scale = Vector2(0.23988098, 0.2893835)
+texture = ExtResource("4_1om4l")
+
+[node name="Quit" type="Button" parent="Button Controller" unique_id=2123738298]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 407.0
+offset_right = 576.0
+offset_bottom = 491.0
+text = "QUIT"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Controller/Quit" unique_id=572445594]
+position = Vector2(98.25002, 39.499996)
+scale = Vector2(0.24702373, 0.27835044)
+texture = ExtResource("5_i7osf")
+
+[node name="Label" type="Label" parent="." unique_id=388433553]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 261.0
+offset_top = 62.0
+offset_right = 700.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.43915123, 0.8512156, 0.8821896, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 17
+theme_override_fonts/font = ExtResource("6_8gha4")
+theme_override_font_sizes/font_size = 48
+text = "SYSTEM QUEST:
+THE LOST KNOWLEDGE
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelMusic" type="Node" parent="." unique_id=1020482839]
+script = ExtResource("7_7ij4s")
+LevelTrack = ExtResource("8_2cnpa")
+
+[node name="Main Menu Parallax" parent="." unique_id=2134619939 instance=ExtResource("9_fsu4l")]
+position = Vector2(0, -5)
