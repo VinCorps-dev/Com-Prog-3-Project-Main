@@ -9,7 +9,7 @@ public partial class PauseMenu : CanvasLayer
 	[Export] public BaseButton BackButton { get; set; }
 
 	[ExportGroup("Scene Paths")]
-	[Export(PropertyHint.File, "*.tscn")] public string LevelSelectScenePath { get; set; } = "";
+	[Export(PropertyHint.File, "*.tscn")] public string LevelSelectScenePath { get; set; } = "res://Scenes/Menus/level_select.tscn";
 	[Export(PropertyHint.File, "*.tscn")] public string SettingsScenePath { get; set; } = "res://Scenes/Menus/Settings.tscn";
 	[Export(PropertyHint.File, "*.tscn")] public string TitleMenuScenePath { get; set; } = "res://Scenes/Menus/Main Menu Controller.tscn";
 
@@ -34,7 +34,7 @@ public partial class PauseMenu : CanvasLayer
 
 		SetupButton(StartButton, OnResumePressed);
 		SetupButton(SettingsButton, OnSettingsPressed);
-		SetupButton(BackButton, OnBackToTitlePressed);
+		SetupButton(BackButton, OnBackToLevelSelectPressed);
 	}
 
 	public void TogglePause()
@@ -83,12 +83,18 @@ public partial class PauseMenu : CanvasLayer
 		GetTree().ChangeSceneToFile(SettingsScenePath);
 	}
 
-	private void OnBackToTitlePressed()
+	private void OnBackToLevelSelectPressed()
 	{
 		SetPaused(false);
 		NavigationContext.ClearSavedState();
-		if (!string.IsNullOrWhiteSpace(TitleMenuScenePath))
-			GetTree().ChangeSceneToFile(TitleMenuScenePath);
+		AudioManager.Instance?.PlayMenuBgm();
+
+		string targetScene = !string.IsNullOrWhiteSpace(LevelSelectScenePath)
+			? LevelSelectScenePath
+			: TitleMenuScenePath;
+
+		if (!string.IsNullOrWhiteSpace(targetScene))
+			GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, targetScene);
 	}
 
 	private Node2D FindFirstPlayerNode(Node root)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgiq6atakfn1b"]
 
 [ext_resource type="Script" uid="uid://dr6462og3vnlk" path="res://Scenes/Menus/AudioManager.cs" id="1_ne8w8"]
+[ext_resource type="AudioStream" uid="uid://bn3c51wf2miui" path="res://Assets/Level Music/Possible Menu.wav" id="2_46ek2"]
 [ext_resource type="AudioStream" uid="uid://sokfqrt0yugd" path="res://Assets/Sounds/Jump.mp3" id="2_nm1bl"]
 [ext_resource type="AudioStream" uid="uid://dg45qwunacxbm" path="res://Assets/Sounds/Dash.mp3" id="3_46ek2"]
 [ext_resource type="AudioStream" uid="uid://b7okqtth63amp" path="res://Assets/Sounds/Hit.wav" id="4_uybir"]
@@ -10,6 +11,7 @@
 script = ExtResource("1_ne8w8")
 BgmPlayer = NodePath("BgmPlayer")
 SfxPoolSize = 3
+MenuBgm = ExtResource("2_46ek2")
 PlayerJumpSfx = ExtResource("2_nm1bl")
 PlayerDashSfx = ExtResource("3_46ek2")
 PlayerHitSfx = ExtResource("4_uybir")

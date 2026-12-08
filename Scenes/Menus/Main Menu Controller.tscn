@@ -7,7 +7,11 @@
 [ext_resource type="FontFile" uid="uid://dqt6c6cdhn8ef" path="res://Assets/Font/Pixel Game.otf" id="6_8gha4"]
 [ext_resource type="Script" uid="uid://doentx3fmkmpp" path="res://Scenes/Level 1/LevelMusic.cs" id="7_7ij4s"]
 [ext_resource type="AudioStream" uid="uid://bn3c51wf2miui" path="res://Assets/Level Music/Possible Menu.wav" id="8_2cnpa"]
+[ext_resource type="Texture2D" uid="uid://xfflqnxt1d0t" path="res://Assets/Menu Ui/Tutorial Panel/welcome_panel.png" id="9_1om4l"]
 [ext_resource type="PackedScene" uid="uid://dj3vnu8twaku2" path="res://Scenes/Menus/main_menu_parallax.tscn" id="9_fsu4l"]
+[ext_resource type="Texture2D" uid="uid://i4fpbtynwsif" path="res://Assets/Menu Ui/Tutorial Panel/continue_normal.png" id="10_i7osf"]
+[ext_resource type="Texture2D" uid="uid://hf1w18chtbn6" path="res://Assets/Menu Ui/Tutorial Panel/continue_pressed.png" id="11_8gha4"]
+[ext_resource type="Texture2D" uid="uid://cc72jslndo6x2" path="res://Assets/Menu Ui/Tutorial Panel/continue_hover.png" id="12_7ij4s"]
 
 [node name="Main Menu" type="Node2D" unique_id=688095912]
 
@@ -97,3 +101,30 @@ LevelTrack = ExtResource("8_2cnpa")
 
 [node name="Main Menu Parallax" parent="." unique_id=2134619939 instance=ExtResource("9_fsu4l")]
 position = Vector2(0, -5)
+
+[node name="Tutorial Overlay" type="CanvasLayer" parent="." unique_id=1187058722]
+
+[node name="Overlay Container" type="Control" parent="Tutorial Overlay" unique_id=1662683271]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Welcome" type="TextureRect" parent="Tutorial Overlay/Overlay Container" unique_id=2000125804]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 55.0
+offset_right = 832.0
+offset_bottom = 479.0
+texture = ExtResource("9_1om4l")
+
+[node name="ContinueButton" type="TextureButton" parent="Tutorial Overlay/Overlay Container" unique_id=784270571]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 429.0
+offset_right = 598.0
+offset_bottom = 493.0
+texture_normal = ExtResource("10_i7osf")
+texture_pressed = ExtResource("11_8gha4")
+texture_hover = ExtResource("12_7ij4s")
+stretch_mode = 0

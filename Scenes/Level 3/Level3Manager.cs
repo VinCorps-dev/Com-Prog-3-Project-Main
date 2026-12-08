@@ -11,7 +11,10 @@ public partial class Level3Manager : Node
 	// The ShardIndex of your first shard (1 if your shards are numbered 1 to 4, 0 if 0 to 3)
 	[Export] public int FirstShardIndex { get; set; } = 1;
 
-	// Optional: change scene once all fragments are collected (off by default)
+	[Export(PropertyHint.File, "*.tscn")]
+	public string CongratsScenePath { get; set; } = "res://Scenes/Menus/Congrats.tscn";
+
+	// Optional fallback scene once all fragments are collected (only used if CongratsScenePath is empty)
 	[Export] public bool ChangeSceneWhenAllCollected { get; set; } = false;
 	[Export] public string NextScenePath { get; set; } = "";
 
@@ -85,6 +88,11 @@ public partial class Level3Manager : Node
 
 		ShardProgress.ImportArray(NavigationContext.SavedShardProgressArray);
 		_allCollected = _collectedShards.Count >= TotalShardsRequired;
+
+		if (_allCollected)
+		{
+			TriggerLevelComplete();
+		}
 	}
 
 	private void ClearSavedShardsAfterSpawnCheck()
@@ -109,12 +117,22 @@ public partial class Level3Manager : Node
 		if (!_allCollected && _collectedShards.Count >= TotalShardsRequired)
 		{
 			_allCollected = true;
-			GD.Print("All fragments collected!");
+			GD.Print("All 4 fragments collected! Loading Congrats scene...");
+			TriggerLevelComplete();
+		}
+	}
 
-			if (ChangeSceneWhenAllCollected && !string.IsNullOrEmpty(NextScenePath))
-			{
-				GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, NextScenePath);
-			}
+	private void TriggerLevelComplete()
+	{
+		if (!string.IsNullOrWhiteSpace(CongratsScenePath))
+		{
+			GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, CongratsScenePath);
+			return;
+		}
+
+		if (ChangeSceneWhenAllCollected && !string.IsNullOrEmpty(NextScenePath))
+		{
+			GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, NextScenePath);
 		}
 	}
 

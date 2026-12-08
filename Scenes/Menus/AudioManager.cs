@@ -9,6 +9,10 @@ public partial class AudioManager : Node
 	[Export] public AudioStreamPlayer BgmPlayer { get; set; }
 	[Export] public int SfxPoolSize { get; set; } = 10;
 
+	[ExportGroup("BGM")]
+	[Export] public AudioStream MenuBgm { get; set; }
+	[Export] public float MenuBgmVolumeDb { get; set; } = 0.0f;
+
 	[ExportGroup("Player SFX")]
 	[Export] public AudioStream PlayerJumpSfx { get; set; }
 	[Export] public AudioStream PlayerDashSfx { get; set; }
@@ -18,6 +22,7 @@ public partial class AudioManager : Node
 	[Export] public AudioStream BossDashSfx { get; set; }
 
 	private readonly List<AudioStreamPlayer> _sfxPlayers = new();
+	private readonly Dictionary<AudioStream, float> _bgmPositions = new();
 	private int _nextSfxIndex = 0;
 
 	public override void _EnterTree()
@@ -39,7 +44,6 @@ public partial class AudioManager : Node
 		if (AudioServer.GetBusIndex("BGM") >= 0)
 			BgmPlayer.Bus = "BGM";
 
-		// Reuse existing children if pre-built in audio_manager.tscn, otherwise pool them once
 		Node poolParent = GetNodeOrNull("SfxPool") ?? this;
 		_sfxPlayers.Clear();
 
@@ -67,22 +71,75 @@ public partial class AudioManager : Node
 		}
 	}
 
-	public void PlayBgm(AudioStream stream, float volumeDb = 0.0f)
+	public void PlayMenuBgm()
 	{
+		if (MenuBgm != null)
+		{
+			PlayBgm(MenuBgm, MenuBgmVolumeDb);
+		}
+	}
+
+	public void PlayBgm(AudioStream stream, float volumeDb = 0.0f, bool restart = false)
+	{
+		StopStraySceneMusic(GetTree()?.CurrentScene);
+
 		if (stream == null || BgmPlayer == null) return;
 
-		if (BgmPlayer.Stream == stream && BgmPlayer.Playing)
+		if (BgmPlayer.Stream == stream && BgmPlayer.Playing && !restart)
 		{
 			BgmPlayer.VolumeDb = volumeDb;
 			return;
 		}
 
+		if (BgmPlayer.Stream != null && BgmPlayer.Playing)
+		{
+			_bgmPositions[BgmPlayer.Stream] = BgmPlayer.GetPlaybackPosition();
+		}
+
+		if (restart)
+		{
+			_bgmPositions.Remove(stream);
+		}
+
 		BgmPlayer.Stream = stream;
 		BgmPlayer.VolumeDb = volumeDb;
-		BgmPlayer.Play();
+
+		float resumePos = (!restart && _bgmPositions.TryGetValue(stream, out float savedPos))
+			? savedPos
+			: 0.0f;
+
+		BgmPlayer.Play(resumePos);
 	}
 
-	public void StopBgm() => BgmPlayer?.Stop();
+	public void StopBgm()
+	{
+		if (BgmPlayer != null && BgmPlayer.Stream != null && BgmPlayer.Playing)
+		{
+			_bgmPositions[BgmPlayer.Stream] = BgmPlayer.GetPlaybackPosition();
+		}
+
+		BgmPlayer?.Stop();
+		StopStraySceneMusic(GetTree()?.CurrentScene);
+	}
+
+	private void StopStraySceneMusic(Node node)
+	{
+		if (node == null) return;
+
+		if (node is AudioStreamPlayer asp && asp != BgmPlayer && !_sfxPlayers.Contains(asp))
+		{
+			asp.Stop();
+		}
+		else if (node is AudioStreamPlayer2D asp2d)
+		{
+			asp2d.Stop();
+		}
+
+		foreach (Node child in node.GetChildren())
+		{
+			StopStraySceneMusic(child);
+		}
+	}
 
 	public void PlaySfx(AudioStream stream, float pitchVariance = 0.0f, float volumeDb = 0.0f)
 	{

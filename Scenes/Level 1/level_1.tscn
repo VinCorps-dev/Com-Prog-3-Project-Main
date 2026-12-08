@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://c1d2yo4hmds8m" path="res://Assets/Level Music/kf013307-heroic-theme.wav" id="13_yldek"]
 [ext_resource type="PackedScene" uid="uid://daxpqykuw1tpb" path="res://Scenes/Menus/pauseforlevels.tscn" id="16_3ots2"]
 [ext_resource type="PackedScene" uid="uid://d2u8bhmy3r6to" path="res://Scenes/Menus/pause_menu.tscn" id="16_r0tq0"]
+[ext_resource type="Script" uid="uid://c104e46mtni4c" path="res://Scenes/Level 1/LevelFinishArea.cs" id="17_r0tq0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wct5o"]
 texture = ExtResource("2_vvpoo")
@@ -73,6 +74,9 @@ script = ExtResource("10_mki1f")
 DisplayName = "Spectro"
 BoxTexture = ExtResource("10_6g7mi")
 metadata/_custom_type_script = "uid://cxdutwdkdwy70"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nq8uq"]
+size = Vector2(42.396484, 36.837234)
 
 [node name="Level 1" type="Node2D" unique_id=233345169]
 
@@ -307,7 +311,7 @@ Lines = PackedStringArray("Oh! You\'re awake! Easy, your data is still settling.
 SpriteTexture = ExtResource("12_6g7mi")
 
 [node name="NPC2" parent="." unique_id=1967095877 instance=ExtResource("9_6g6qt")]
-position = Vector2(8435, 171)
+position = Vector2(8417, 173)
 Speaker = SubResource("Resource_mki1f")
 Lines = PackedStringArray("You made it! I wasn\'t sure you would.", "me: That was rough. Is the whole world like this?", "It gets worse, I\'m afraid. The corruption is stronger toward the center.", "me: There\'s a signal I keep hearing. It\'s pulling me forward.", "A signal? From where?", "me: The center of System. The Core.", "The Core... that\'s where the Knowledge Guardians kept watch.", "They protected System. Now they\'ve become dangerous.", "me: Then why do I feel like I\'m supposed to go there?", "Maybe you are. I can\'t explain it, but I trust you.", "Take the Data Fragments if you find any. They hold pieces of our memories.", "Go on. The ruins are next, and they\'re not as friendly as me.")
 SpriteTexture = ExtResource("12_6g7mi")
@@ -326,3 +330,11 @@ offset_top = 38.14
 offset_right = 976.72
 offset_bottom = 97.14001
 PauseMenuNode = NodePath("../../Pause Menu")
+
+[node name="LevelFinishArea" type="Area2D" parent="." unique_id=606323194]
+position = Vector2(8465.604, 162.16277)
+script = ExtResource("17_r0tq0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelFinishArea" unique_id=70809500]
+position = Vector2(21.396484, 11.8372345)
+shape = SubResource("RectangleShape2D_nq8uq")

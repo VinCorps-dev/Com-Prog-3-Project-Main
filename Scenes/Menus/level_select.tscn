@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b7tswf5qs2jb5"]
+
+[ext_resource type="Script" uid="uid://c00oeln068nue" path="res://Scenes/Menus/LevelSelect.cs" id="1_orx1g"]
+[ext_resource type="PackedScene" uid="uid://dj3vnu8twaku2" path="res://Scenes/Menus/main_menu_parallax.tscn" id="2_fkxht"]
+[ext_resource type="Texture2D" uid="uid://brwncpvjo3mws" path="res://Assets/Menu Ui/Level Selector/level_select_title.png" id="3_y60pb"]
+[ext_resource type="Texture2D" uid="uid://cy1kgvthpu1m1" path="res://Assets/Menu Ui/Level Selector/level_bar_1.png" id="4_824s3"]
+[ext_resource type="Texture2D" uid="uid://bx1q6ujgitul1" path="res://Assets/Menu Ui/Level Selector/level_bar_2_locked.png" id="4_fkxht"]
+[ext_resource type="Texture2D" uid="uid://b50nwcupfdnwn" path="res://Assets/Menu Ui/Level Selector/play_normal.png" id="5_57mg2"]
+[ext_resource type="Texture2D" uid="uid://dxw0rc7843o6j" path="res://Assets/Menu Ui/Level Selector/play_pressed.png" id="6_2bk4u"]
+[ext_resource type="Texture2D" uid="uid://c6fr7ph3dlpnh" path="res://Assets/Menu Ui/Level Selector/level_bar_3_locked.png" id="6_y60pb"]
+[ext_resource type="Texture2D" uid="uid://h78gjygw4uk4" path="res://Assets/Menu Ui/Level Selector/play_hover.png" id="7_2adlp"]
+[ext_resource type="Texture2D" uid="uid://qqfbrskq8jve" path="res://Assets/Menu Ui/Level Selector/play_locked.png" id="8_bguu6"]
+[ext_resource type="Texture2D" uid="uid://rsk8x4o0mcvf" path="res://Assets/Menu Ui/Level Selector/level_bar_2.png" id="9_jepxk"]
+[ext_resource type="Texture2D" uid="uid://51xj8muh24ix" path="res://Assets/Menu Ui/Level Selector/level_bar_3.png" id="10_jctwp"]
+[ext_resource type="Texture2D" uid="uid://ddlynrkehum6h" path="res://Assets/Menu Ui/back.png" id="13_824s3"]
+
+[node name="LevelSelect" type="Control" unique_id=1963033406 node_paths=PackedStringArray("Level1Bar", "Level1Play", "Level2Bar", "Level2Play", "Level3Bar", "Level3Play")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_orx1g")
+Level1Bar = NodePath("Main Layout/Level 1 Bar")
+Level1Play = NodePath("Main Layout/Level 1 Bar/TextureButton")
+Level1UnlockedBar = ExtResource("4_824s3")
+Level2Bar = NodePath("Main Layout/Level 2")
+Level2Play = NodePath("Main Layout/Level 2/TextureButton2")
+Level2UnlockedBar = ExtResource("9_jepxk")
+Level2LockedBar = ExtResource("4_fkxht")
+Level3Bar = NodePath("Main Layout/Level 3")
+Level3Play = NodePath("Main Layout/Level 3/TextureButton2")
+Level3UnlockedBar = ExtResource("10_jctwp")
+Level3LockedBar = ExtResource("6_y60pb")
+
+[node name="Main Menu Parallax" parent="." unique_id=2134619939 instance=ExtResource("2_fkxht")]
+position = Vector2(0, -4)
+
+[node name="Main Layout" type="VBoxContainer" parent="." unique_id=393516296]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 45.0
+offset_top = 42.0
+offset_right = 885.0
+offset_bottom = 552.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="TextureRect" parent="Main Layout" unique_id=27048313]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("3_y60pb")
+
+[node name="Level 1 Bar" type="TextureRect" parent="Main Layout" unique_id=1259615939]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("4_824s3")
+
+[node name="TextureButton" type="TextureButton" parent="Main Layout/Level 1 Bar" unique_id=2076932159]
+texture_filter = 1
+layout_mode = 0
+offset_left = 678.0
+offset_top = 25.0
+offset_right = 806.0
+offset_bottom = 89.0
+texture_normal = ExtResource("5_57mg2")
+texture_pressed = ExtResource("6_2bk4u")
+texture_hover = ExtResource("7_2adlp")
+texture_disabled = ExtResource("8_bguu6")
+
+[node name="Level 2" type="TextureRect" parent="Main Layout" unique_id=390817410]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("9_jepxk")
+
+[node name="TextureButton2" type="TextureButton" parent="Main Layout/Level 2" unique_id=1228798487]
+texture_filter = 1
+layout_mode = 0
+offset_left = 678.0
+offset_top = 24.0
+offset_right = 806.0
+offset_bottom = 88.0
+texture_normal = ExtResource("5_57mg2")
+texture_pressed = ExtResource("6_2bk4u")
+texture_hover = ExtResource("7_2adlp")
+texture_disabled = ExtResource("8_bguu6")
+
+[node name="Level 3" type="TextureRect" parent="Main Layout" unique_id=1430324730]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("10_jctwp")
+
+[node name="TextureButton2" type="TextureButton" parent="Main Layout/Level 3" unique_id=1419755893]
+texture_filter = 1
+layout_mode = 0
+offset_left = 679.0
+offset_top = 25.0
+offset_right = 807.0
+offset_bottom = 89.0
+texture_normal = ExtResource("5_57mg2")
+texture_pressed = ExtResource("6_2bk4u")
+texture_hover = ExtResource("7_2adlp")
+texture_disabled = ExtResource("8_bguu6")
+
+[node name="Back" type="TextureButton" parent="." unique_id=66177229]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 88.0
+offset_bottom = 48.0
+texture_normal = ExtResource("13_824s3")
+ignore_texture_size = true
+stretch_mode = 0
