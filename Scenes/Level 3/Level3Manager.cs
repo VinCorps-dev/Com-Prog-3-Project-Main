@@ -28,11 +28,30 @@ public partial class Level3Manager : Node
 	// True = skips intro on retry; False = plays every time Level 3 loads
 	[Export] public bool SkipIntroOnRetry { get; set; } = true;
 
+	[ExportGroup("Final Dialogue")]
+	// Lines shown after the 4th fragment, spoken by the boss (BossSpeaker).
+	// Start Echo's lines with "me: " (same as your NPC Lines). Alpha's lines need no prefix.
+	// You can edit these in the Inspector like IntroLines.
+	[Export] public string[] FinalLines { get; set; } =
+	{
+		"me: Alpha, it's over. The fragments are all mine.",
+		"You... came back. After so long.",
+		"me: Spectros told me everything. I'm sorry I left you.",
+		"You didn't leave. You sealed yourself away to save System. I only wished you had remembered sooner.",
+		"me: I remember now. I'm Echo, the Lost Knowledge of System.",
+		"Then finish it. Restore the Core and let this end.",
+		"me: What happens to you?",
+		"The corruption ends, and so do I. But I'll be free.",
+		"me: Thank you, Alpha, for waiting.",
+		"me: Zeron, Nyra, Spectros... thank you for never giving up on me. Rest now. It's finished.",
+	};
+
 	private static bool _introPlayed = false;
 
 	private readonly HashSet<int> _collectedShards = new();
 	private ShardHud _hud;
 	private bool _allCollected = false;
+	private bool _finalPlaying = false;
 
 	public override void _EnterTree()
 	{
@@ -91,7 +110,7 @@ public partial class Level3Manager : Node
 
 		if (_allCollected)
 		{
-			TriggerLevelComplete();
+			CallDeferred(nameof(PlayFinalThenComplete));
 		}
 	}
 
@@ -117,9 +136,62 @@ public partial class Level3Manager : Node
 		if (!_allCollected && _collectedShards.Count >= TotalShardsRequired)
 		{
 			_allCollected = true;
-			GD.Print("All 4 fragments collected! Loading Congrats scene...");
-			TriggerLevelComplete();
+			GD.Print("All 4 fragments collected! Playing final dialogue...");
+			PlayFinalThenComplete();
 		}
+	}
+
+	// Plays the final dialogue, waits for it to close, then completes the level
+	private async void PlayFinalThenComplete()
+	{
+		if (_finalPlaying) return;
+		_finalPlaying = true;
+
+		DialogueBox dialogue = GetNodeOrNull<DialogueBox>("/root/Dialogue");
+		if (dialogue == null)
+		{
+			GD.PushError("Level3Manager: autoload 'Dialogue' not found. Skipping final dialogue.");
+			TriggerLevelComplete();
+			return;
+		}
+
+		ApplyBossStyle();
+
+		// If another dialogue (like the intro) is still open, let it finish first
+		await WaitForDialogueClose(dialogue);
+
+		if (FinalLines != null && FinalLines.Length > 0)
+		{
+			if (!IsInsideTree()) return;
+
+			dialogue.Say(BossSpeaker, FinalLines);
+
+			// Wait one frame so IsOpen is updated, then wait until the player closes it
+			await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+			await WaitForDialogueClose(dialogue);
+		}
+
+		if (!IsInsideTree()) return;
+		TriggerLevelComplete();
+	}
+
+	private async System.Threading.Tasks.Task WaitForDialogueClose(DialogueBox dialogue)
+	{
+		while (IsInsideTree() && dialogue.IsOpen)
+		{
+			await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+		}
+	}
+
+	private void ApplyBossStyle()
+	{
+		if (BossSpeaker == null) return;
+
+		if (!string.IsNullOrWhiteSpace(BossDisplayName))
+			BossSpeaker.Set("DisplayName", BossDisplayName);
+
+		if (BossBoxTexture != null)
+			BossSpeaker.Set("BoxTexture", BossBoxTexture);
 	}
 
 	private void TriggerLevelComplete()
@@ -156,14 +228,7 @@ public partial class Level3Manager : Node
 
 		if (dialogue.IsOpen) return;
 
-		if (BossSpeaker != null)
-		{
-			if (!string.IsNullOrWhiteSpace(BossDisplayName))
-				BossSpeaker.Set("DisplayName", BossDisplayName);
-
-			if (BossBoxTexture != null)
-				BossSpeaker.Set("BoxTexture", BossBoxTexture);
-		}
+		ApplyBossStyle();
 
 		_introPlayed = true;
 		dialogue.Say(BossSpeaker, IntroLines);

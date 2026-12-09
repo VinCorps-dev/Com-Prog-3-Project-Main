@@ -116,6 +116,10 @@ public partial class DialogueBox : CanvasLayer
 	{
 		if (!_ready || !IsOpen) return;
 
+		// FIX: keep the game paused while a dialogue is open, even if something
+		// else (like the pause menu's Resume button) tries to unpause it.
+		if (!GetTree().Paused) GetTree().Paused = true;
+
 		if (_typing)
 		{
 			_shown += CharsPerSecond * (float)delta;

@@ -103,7 +103,7 @@ metadata/_custom_type_script = "uid://cxdutwdkdwy70"
 [node name="Level 3" type="Node2D" unique_id=833679576]
 script = ExtResource("1_q5lo3")
 BossSpeaker = SubResource("Resource_u1w18")
-IntroLines = PackedStringArray("You think you can just walk straight to the Core?", "me: Why are you chasing me?! I haven\'t even done anything!", "Because you\'re heading straight for what\'s left of System—and I\'m not letting you reach it.", "me: Then talk to me instead of trying to run me down!", "No time. Keep running if you want to stay in one piece.")
+IntroLines = PackedStringArray("You... Intruder in the Core.", "me: Wait, I\'m not here to hurt anyone!", "The Core\'s energy is in you. Give it back.", "me: I don\'t even know what that means!", "Then I will take it from you.")
 
 [node name="Parallax for Level 3" parent="." unique_id=704412116 instance=ExtResource("1_jbvcp")]
 metadata/_edit_lock_ = true
@@ -194,9 +194,6 @@ position = Vector2(606, 183)
 
 [node name="2spikes" parent="." unique_id=1700075039 instance=ExtResource("14_nnpfe")]
 position = Vector2(1125, 320)
-
-[node name="Spikebig" parent="." unique_id=2308690 instance=ExtResource("15_abqwo")]
-position = Vector2(1262, 311)
 
 [node name="Falling Platform3" parent="." unique_id=1651666060 instance=ExtResource("12_64tnd")]
 position = Vector2(1419, 213)
@@ -344,18 +341,18 @@ position = Vector2(7853, 451)
 [node name="SecondShardDialogue" type="Node" parent="." unique_id=1396440542]
 script = ExtResource("19_04rh2")
 Speaker = SubResource("Resource_ppsdh")
-Lines = PackedStringArray("...You grabbed another one. I can feel the Core reacting to you already.", "me: Did that weaken you? You looked like you hesitated!", "Hesitated? No—you\'re just waking up things you don\'t understand.", "me: What do these fragments even do?!", "Every piece you take brings you closer to the truth—and closer to what happens at the Core.")
+Lines = PackedStringArray("...You took another one.", "me: Alpha, I don\'t want to fight you!", "Every fragment you take weakens me. Why would you do that?", "me: Because it\'s the only way to stop you!", "Stop me? You don\'t even know what you\'re stopping.", "me: Then tell me.", "Why do you still run, Echo? You\'ve done this before.", "me: You know my name?", "I have always known it.")
 
 [node name="NPC" parent="." unique_id=1437699354 instance=ExtResource("20_wytfc")]
-position = Vector2(1207, 302)
+position = Vector2(1248, 299)
 Speaker = SubResource("Resource_ysq8c")
-Lines = PackedStringArray("Whoa—you made it past that thing? It tore right through here ahead of you.", "me: You saw it? Why is it chasing me?", "It\'s the Boss. It came barreling through before you even got close, locked onto you right away.", "me: I don\'t even know why it wants me.", "Neither do I, man. All I know is four Core Fragments are scattered along this route.", "Grab them while you\'re moving—they weaken it. Don\'t stop running.")
+Lines = PackedStringArray("me: Something is chasing me! Who are you?", "Spectros, the last Guide Echo. That\'s Alpha, the Boss, and the corrupted guardian of the Core.", "me: Why is it chasing me?", "It came barreling through before you even got close, locked onto you right away.", "It senses the Core\'s energy in you.", "me: You sound like you know it.", "I do. Alpha and I guarded this place together.", "When the corruption spread, Alpha was taken, and I wasn\'t strong enough to stop it.", "me: How do I stop it?", "You can\'t, not yet. Run, jump, and dash (J) through its attacks.", "Four System Fragments are hidden along the chase route.", "Each one is part of the Core\'s energy, and each one weakens Alpha.", "me: And if I lose all five hearts?", "The level restarts and your fragments reset. Move carefully, Echo")
 SpriteTexture = ExtResource("22_wxia8")
 
 [node name="NPC2" parent="." unique_id=2083532769 instance=ExtResource("20_wytfc")]
 position = Vector2(6619, 301)
 Speaker = SubResource("Resource_wytfc")
-Lines = PackedStringArray("You\'re still alive?! That thing wrecked half the path behind you trying to catch up.", "me: It\'s not letting up at all!", "Of course it isn\'t—you\'re getting closer to the Core, and it\'s trying to shut this down before you reach it.", "me: What happens if I get all four fragments?", "I don\'t know the whole picture, just that every fragment changes how the Core reacts to you.", "Keep moving—you\'re almost there!")
+Lines = PackedStringArray("me: Spectros, Alpha called me by my name. How does it know me?", "Because you were the first keeper of System\'s knowledge.", "When the corruption spread, you sealed yourself away so System could survive.", "You left Zeron, Nyra, and me to guide you back.", "me: And Alpha?", "It stayed to guard the Core, and the corruption twisted it while it waited.", "Don\'t forget it used to be good.", "me: Then I\'ll get the rest and end this.", "One fragment left. Go, Echo.")
 SpriteTexture = ExtResource("22_wxia8")
 
 [node name="LevelMusic" type="Node" parent="." unique_id=188382776]

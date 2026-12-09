@@ -41,6 +41,7 @@ public partial class Bosslogic : CharacterBody2D
 	private Node2D _player;
 	private AnimatedSprite2D _anim;
 	private Node _dashSfx;
+	private DialogueBox _dialogue;
 	private State _state = State.Startup;
 	private float _timer = 0.0f;
 	private float _sideSign = -1.0f;
@@ -112,6 +113,10 @@ public partial class Bosslogic : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		// FIX: stay frozen while a dialogue is open (even if the game gets unpaused by mistake)
+		_dialogue ??= GetNodeOrNull<DialogueBox>("/root/Dialogue");
+		if (_dialogue != null && _dialogue.IsOpen) return;
+
 		float dt = (float)delta;
 		_timer -= dt;
 
