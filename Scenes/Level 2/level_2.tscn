@@ -490,13 +490,13 @@ position = Vector2(7214, 374)
 [node name="NPC" parent="." unique_id=1437699354 instance=ExtResource("11_q72jt")]
 position = Vector2(370, 299)
 Speaker = SubResource("Resource_awl78")
-Lines = PackedStringArray("me: This place looks broken. What happened here?", "This is the Corrupted Data District. It used to look like the first one. I\'m Nyra.", "me: Zeron told me about you.", "Then you know we\'re part of the same promise.", "Zeron guards your instincts. I guard what you\'ve forgotten.", "me: What have I forgotten?", "A lot. But start with this: moving platforms, traps, and blades are everywhere here.", "Time your jumps and don\'t rush.")
+Lines = PackedStringArray("me: This place looks broken. What happened here?", "This is the Corrupted Data District. It used to look like the first one. I\'m Nyra.", "me: Spectro told me about you.", "Then you know we\'re part of the same promise.", "Spectro guards your instincts. I guard what you\'ve forgotten.", "me: What have I forgotten?", "A lot. But start with this: moving platforms, traps, and blades are everywhere here.", "Time your jumps and don\'t rush.")
 SpriteTexture = ExtResource("12_akkmf")
 
 [node name="NPC2" parent="." unique_id=382756922 instance=ExtResource("11_q72jt")]
 position = Vector2(8384, 234)
 Speaker = SubResource("Resource_mlb7i")
-Lines = PackedStringArray("me: I\'m almost at the exit. Nyra, why are there so many gaps in my memory?", "Because every time the corruption took a piece of System, it took a piece of you too.", "You\'re not just a visitor here, Echo. You\'re tied to this world.", "me: Tied to it how?", "I can\'t tell you everything. If you learn the truth too early, the corruption takes it from you again.", "So I give hints, and you earn the rest.", "me: That sounds lonely.", "It was. But now you\'re here.", "The exit leads to the Core of System. A guardian called Alpha waits there.", "me: A guardian? Is it dangerous?", "It used to protect System. Now the corruption controls it, and it will chase you the moment you step in.", "me: Who do I turn to in the Core?", "Spectros, the last of us. He\'ll explain the fragments. Be ready, Echo.")
+Lines = PackedStringArray("me: I\'m almost at the exit. Nyra, why are there so many gaps in my memory?", "Because every time the corruption took a piece of System, it took a piece of you too.", "You\'re not just a visitor here, Echo. You\'re tied to this world.", "me: Tied to it how?", "I can\'t tell you everything. If you learn the truth too early, the corruption takes it from you again.", "So I give hints, and you earn the rest.", "me: That sounds lonely.", "It was. But now you\'re here.", "The exit leads to the Core of System. A guardian called Alpha waits there.", "me: A guardian? Is it dangerous?", "It used to protect System. Now the corruption controls it, and it will chase you the moment you step in.", "me: Who do I turn to in the Core?", "Zeron, the last of us. Zeron will explain the fragments. Be ready, Echo.")
 SpriteTexture = ExtResource("12_akkmf")
 
 [node name="LevelMusic" type="Node" parent="." unique_id=1492555857]
